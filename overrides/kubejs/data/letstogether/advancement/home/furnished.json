@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.home.furnished.title",
-      "fallback": "Looks Like Home"
+      "fallback": "A Place to Stay"
     },
     "description": {
       "translate": "advancements.letstogether.home.furnished.description",
-      "fallback": "Collect a Handcrafted oak chair, table, cupboard, and couch."
+      "fallback": "Collect an oak chair, table, cupboard and couch. You can collect them separately."
     },
     "frame": "goal",
     "show_toast": true,
@@ -81,5 +81,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:home/cupboard"
+  "parent": "letstogether:home/table"
 }

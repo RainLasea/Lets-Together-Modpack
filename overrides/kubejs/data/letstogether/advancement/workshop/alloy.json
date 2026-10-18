@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.alloy.description",
-      "fallback": "Obtain andesite alloy."
+      "fallback": "Obtain andesite alloy for your first machines."
     },
     "frame": "task",
     "show_toast": true,

@@ -1,0 +1,14 @@
+{
+  "combat_roll.mod_name": "Combat Dash",
+  "keybinds.combat_roll.roll": "Dash",
+  "gui.combat_roll.config_menu": "Combat Dash config",
+  "enchantment.combat_roll.longfooted.desc": "Increases dash speed and travel distance",
+  "enchantment.combat_roll.acrobat.desc": "Reduces dash recharge time",
+  "enchantment.combat_roll.multi_roll": "Multi-Dash",
+  "enchantment.combat_roll.multi_roll.desc": "Grants extra dashes",
+  "attribute.name.combat_roll.distance": "Dash Distance",
+  "attribute.name.combat_roll.count": "Extra Dash",
+  "attribute.name.combat_roll.recharge": "Dash Recharge",
+  "text.autoconfig.combat_roll.title": "Combat Dash",
+  "text.autoconfig.combat_roll.option.client.playRollSound": "Play dash sound"
+}

@@ -5,17 +5,16 @@
     },
     "title": {
       "translate": "advancements.letstogether.memories.root.title",
-      "fallback": "Keepsakes"
+      "fallback": "Keep the Receipts"
     },
     "description": {
       "translate": "advancements.letstogether.memories.root.description",
-      "fallback": "Photography and collecting."
+      "fallback": "Follow this branch for photos, records and little keepsakes. Your friend's questionable house deserves a photo too."
     },
     "frame": "task",
     "show_toast": false,
     "announce_to_chat": false,
-    "hidden": false,
-    "background": "minecraft:textures/block/stripped_birch_log.png"
+    "hidden": false
   },
   "criteria": {
     "welcome": {
@@ -27,5 +26,6 @@
       "welcome"
     ]
   ],
-  "sends_telemetry_event": false
+  "sends_telemetry_event": false,
+  "parent": "letstogether:home/root"
 }

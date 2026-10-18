@@ -1,4 +1,4 @@
-// Keep interface overrides and the Ribbits translation above installed packs and filters.
+// Keep interface/sky shader overrides and the Ribbits translation above installed packs and filters.
 ClientEvents.generateAssets('last', function (event) {
     var location = Java.loadClass('net.minecraft.resources.ResourceLocation')
     // KubeJS blocks java.nio.file.Files; Commons IO reads raw GLSL and JSON as UTF-8.
@@ -8,6 +8,7 @@ ClientEvents.generateAssets('last', function (event) {
         'minecraft:shaders/core/position_tex_old.fsh',
         'minecraft:shaders/core/position_tex_old.vsh',
         'minecraft:shaders/include/interfaces.glsl',
+        'minecraft:shaders/core/position_tex_color.fsh',
         'farmersdelight:lang/zh_cn.json',
         'ribbits:lang/zh_cn.json'
     ]

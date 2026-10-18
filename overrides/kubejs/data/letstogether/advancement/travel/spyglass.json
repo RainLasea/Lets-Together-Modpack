@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.spyglass.description",
-      "fallback": "Obtain a spyglass to start your Field Guide."
+      "fallback": "Obtain a spyglass and use it to observe creatures for your Field Guide."
     },
     "frame": "task",
     "show_toast": true,

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.straw.description",
-      "fallback": "Obtain straw. Try cutting grass, wheat, or rice with a knife."
+      "fallback": "Obtain straw. Try harvesting grass, wheat or rice with a knife."
     },
     "frame": "task",
     "show_toast": true,

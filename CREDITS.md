@@ -97,7 +97,6 @@ Thanks to the creators of the mods and resources included in this modpack.
 | [Mouse Tweaks](https://modrinth.com/mod/mouse-tweaks) | YaLTeR | Modrinth | BSD-3-Clause |
 | [Music Notification](https://modrinth.com/mod/music-notification) | KosmoMoustache | Modrinth | LGPL-3.0-only |
 | [mutil](https://modrinth.com/mod/mutil) | mickelus | Modrinth | MIT |
-| [Neo Origins](https://modrinth.com/mod/neo-origins) | cyberday | Modrinth | MIT |
 | [No Man's Land](https://modrinth.com/mod/no-mans-land) | Farcr | Modrinth | LicenseRef-All-Rights-Reserved |
 | [Not Enough Animations](https://modrinth.com/mod/not-enough-animations) | tr7zw | Modrinth | LicenseRef-tr7zw-Protective-License |
 | [oωo (owo-lib)](https://modrinth.com/mod/owo-lib) | BasiqueEvangelist, Blodhgarm, chyzman, glisco | Modrinth | MIT |

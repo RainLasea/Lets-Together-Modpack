@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.magic.legendary_ink.description",
-      "fallback": "Obtain legendary ink."
+      "fallback": "Obtain legendary ink. Decide which scroll you want to make."
     },
     "frame": "goal",
     "show_toast": true,

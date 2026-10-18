@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.combat.pharaoh.description",
-      "fallback": "Defeat the Pharaoh in a YUNG's Better Desert Temple."
+      "fallback": "Defeat the Pharaoh in a desert temple."
     },
     "frame": "challenge",
     "show_toast": true,

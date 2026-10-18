@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.brass.description",
-      "fallback": "Obtain a brass ingot."
+      "fallback": "Obtain a brass ingot for more advanced machines."
     },
     "frame": "goal",
     "show_toast": true,

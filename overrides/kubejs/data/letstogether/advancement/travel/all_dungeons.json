@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.all_dungeons.description",
-      "fallback": "Explore every dungeon type in YUNG's dungeon advancement, including the Nether dungeon."
+      "fallback": "Explore a monster room and the zombie, skeleton and spider dungeon types."
     },
     "frame": "challenge",
     "show_toast": true,
@@ -97,7 +97,7 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:travel/skeleton_dungeon",
+  "parent": "letstogether:travel/dungeon",
   "rewards": {
     "experience": 50
   }

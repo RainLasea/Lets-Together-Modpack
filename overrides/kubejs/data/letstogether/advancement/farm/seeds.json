@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.seeds.description",
-      "fallback": "Obtain tomato seeds, cabbage seeds, an onion, or rice."
+      "fallback": "Obtain tomato seeds, cabbage seeds, an onion or rice."
     },
     "frame": "task",
     "show_toast": true,
@@ -67,5 +67,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:farm/root"
+  "parent": "letstogether:farm/knife"
 }

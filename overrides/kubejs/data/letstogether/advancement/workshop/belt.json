@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.belt.description",
-      "fallback": "Connect a mechanical belt."
+      "fallback": "Connect a mechanical belt to move items."
     },
     "frame": "task",
     "show_toast": true,

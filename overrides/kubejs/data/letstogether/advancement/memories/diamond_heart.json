@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.memories.diamond_heart.description",
-      "fallback": "Obtain a Heart of Diamond."
+      "fallback": "Obtain a Heart of Diamond and find out what it has to do with Stonelings."
     },
     "frame": "task",
     "show_toast": true,

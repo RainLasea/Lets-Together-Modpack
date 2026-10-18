@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:tadpole_spawn_egg"
+      "id": "minecraft:iron_pickaxe"
     },
     "title": {
       "translate": "advancements.letstogether.memories.all_tool_trims.title",
@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.memories.all_tool_trims.description",
-      "fallback": "Collect every trim pattern listed in Tool Trims' advancement."
+      "fallback": "Collect tools with each of the four trim patterns: Linear, Tracks, Charge and Frost."
     },
     "frame": "challenge",
     "show_toast": true,
@@ -94,6 +94,12 @@
   ],
   "sends_telemetry_event": false,
   "parent": "letstogether:memories/tool_trim",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tooltrims"
+    }
+  ],
   "rewards": {
     "experience": 50
   }

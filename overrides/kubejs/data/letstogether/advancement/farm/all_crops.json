@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.all_crops.description",
-      "fallback": "Plant every crop listed in Farmer's Delight's crop advancement."
+      "fallback": "Plant all 19 crops: wheat, beetroot, carrot, potato, cabbage, tomato, onion, rice, melon, pumpkin, sweet berries, sugar cane, kelp, cocoa, nether wart, chorus flower, brown and red mushrooms, and glow berries."
     },
     "frame": "challenge",
     "show_toast": true,
@@ -287,7 +287,7 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:farm/rice",
+  "parent": "letstogether:farm/soil",
   "rewards": {
     "experience": 50
   }

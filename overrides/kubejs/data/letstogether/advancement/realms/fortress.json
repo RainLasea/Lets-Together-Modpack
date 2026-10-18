@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.realms.fortress.description",
-      "fallback": "Find a Nether fortress. YUNG's Better Nether Fortresses count too."
+      "fallback": "Find a Nether fortress and look for blazes."
     },
     "frame": "task",
     "show_toast": true,

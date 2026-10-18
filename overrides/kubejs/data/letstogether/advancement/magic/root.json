@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.magic.root.title",
-      "fallback": "Spellcraft"
+      "fallback": "Spells and Steel"
     },
     "description": {
       "translate": "advancements.letstogether.magic.root.description",
-      "fallback": "Spells and magical equipment."
+      "fallback": "Learn spellcraft at an inscription table, or follow the combat branch for shields, guns and boss fights."
     },
     "frame": "task",
     "show_toast": false,

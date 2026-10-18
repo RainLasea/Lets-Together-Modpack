@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.magic.forge.description",
-      "fallback": "Obtain a scroll forge."
+      "fallback": "Obtain a scroll forge for making spell scrolls."
     },
     "frame": "task",
     "show_toast": true,

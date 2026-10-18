@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.spider_dungeon.description",
-      "fallback": "Enter a spider dungeon from YUNG's Better Dungeons."
+      "fallback": "Enter a spider dungeon. Bring a sword for the webs."
     },
     "frame": "task",
     "show_toast": true,

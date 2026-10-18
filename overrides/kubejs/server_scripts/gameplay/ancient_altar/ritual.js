@@ -22,7 +22,7 @@
     var UUID = Java.loadClass('java.util.UUID')
     var clientReady = {}
     var config = null
-    var fxName = 'lets_together:ancient_altar'
+    var fxName = 'letstogether:ancient_altar'
 
     function validId(value) { return typeof value === 'string' && /^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(value) }
     function integer(value, minimum, maximum) { return typeof value === 'number' && isFinite(value) && Math.floor(value) === value && value >= minimum && value <= maximum }
@@ -41,7 +41,7 @@
         ;['breath', 'pillar', 'converge', 'compress', 'ascent', 'release'].forEach(function (soundKey) {
             if (!config.sounds || !validId(config.sounds[soundKey])) throw new Error('sounds.' + soundKey + ' 无效')
         })
-        if (!config.postProcessing) fxName = 'lets_together:ancient_altar_no_post'
+        if (!config.postProcessing) fxName = 'letstogether:ancient_altar_no_post'
     } catch (failure) {
         config = null
     }
@@ -163,6 +163,9 @@
         // Commit only after successful spawn (or an explicitly configured consuming preview).
         record.remove('reserved')
         record.putString('status', 'finishing') // Keep only the remaining visual tail locked.
+        // The owner earns this only after the ritual commits, including the display-only ritual.
+        var owner = server.getPlayerList().getPlayer(UUID.fromString(record.getString('owner')))
+        if (owner !== null) owner.runCommandSilent('advancement grant @s only letstogether:magic/altar_ritual')
     }
     function ritualTick(server, record) {
         if (String(record.getString('epoch')) !== Epoch) { abort(server, record, '脚本重载或服务器重启'); return }

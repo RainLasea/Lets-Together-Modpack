@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.home.root.title",
-      "fallback": "Settling In"
+      "fallback": "Everyday Life"
     },
     "description": {
       "translate": "advancements.letstogether.home.root.description",
-      "fallback": "Build your first home."
+      "fallback": "Get fed, get some sleep, then make the place yours. Farming, friends and photos start here."
     },
     "frame": "task",
     "show_toast": false,

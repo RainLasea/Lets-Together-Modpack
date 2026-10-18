@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.ancient_city.description",
-      "fallback": "Find an ancient city."
+      "fallback": "Find an ancient city. Save the noise for later."
     },
     "frame": "goal",
     "show_toast": true,

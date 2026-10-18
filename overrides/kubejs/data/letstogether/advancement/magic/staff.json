@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.magic.staff.title",
-      "fallback": "A Staff, Not a Stick"
+      "fallback": "Walking Stick Upgrade"
     },
     "description": {
       "translate": "advancements.letstogether.magic.staff.description",
-      "fallback": "Obtain a Graybeard Staff, Ice Staff, Artificer's Cane, or The Blood Staff."
+      "fallback": "Obtain a Graybeard Staff, Ice Staff, Artificer's Cane or Blood Staff."
     },
     "frame": "task",
     "show_toast": true,

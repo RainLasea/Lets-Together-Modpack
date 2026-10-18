@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.home.diamond.title",
-      "fallback": "Shiny!"
+      "fallback": "Actual Diamonds"
     },
     "description": {
       "translate": "advancements.letstogether.home.diamond.description",
-      "fallback": "Obtain a diamond."
+      "fallback": "Obtain a diamond. Check for lava before celebrating."
     },
     "frame": "goal",
     "show_toast": true,

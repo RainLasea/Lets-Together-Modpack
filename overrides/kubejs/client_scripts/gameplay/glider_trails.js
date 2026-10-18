@@ -10,7 +10,7 @@
     var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
     var Vector3f = Java.loadClass('org.joml.Vector3f')
     var Quaternionf = Java.loadClass('org.joml.Quaternionf')
-    var effectId = ResourceLocation.parse('lets_together:glider_trails')
+    var effectId = ResourceLocation.parse('letstogether:glider_trails')
 
     // The .fx places the air trails slightly inside the neutral outer canopy edge.
     // Lateral offsets +/-0.95, rear offset -0.6875, in blocks.

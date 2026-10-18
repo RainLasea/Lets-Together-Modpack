@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.realms.soul_valley.description",
-      "fallback": "Enter a soul sand valley."
+      "fallback": "Enter a soul sand valley and look for ruins and fossils."
     },
     "frame": "task",
     "show_toast": true,

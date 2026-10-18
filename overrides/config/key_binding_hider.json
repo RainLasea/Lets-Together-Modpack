@@ -1,0 +1,27 @@
+{
+  "HiddenKeyBindingsUseUnknown": true,
+  "HiddenKeyPatterns": [
+    "#quark\\.keybind\\..*",
+    "key.firstperson.toggle",
+    "key.sol_valheim.position",
+    "key.fancytoasts.config_menu",
+    "key.modernfix.config",
+    "key.modmenu.open_menu",
+    "key.kubejs.kubedex",
+    "key.mc2_interactivefoliage.open_config",
+    "tooltipoverhaul.binds.open_config",
+    "key.immersiveoverlays.settings",
+    "key.jade.config",
+    "key.jade.show_recipes",
+    "key.jade.show_uses",
+    "iris.keybind.reload",
+    "iris.keybind.shaderPackSelection",
+    "iris.keybind.wireframe",
+    "#key\\.shouldersurfing\\.(toggle|enter)_(first_person|third_person_front|third_person_back)",
+    "#key\\.shouldersurfing\\.toggle_[xyz]_offset_presets"
+  ],
+  "HiddenCategoryPatterns": [
+    "#jei\\.key\\.category\\..*",
+    "#quark\\.gui\\.keygroup\\..*"
+  ]
+}

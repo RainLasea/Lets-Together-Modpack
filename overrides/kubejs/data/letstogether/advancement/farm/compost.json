@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.compost.description",
-      "fallback": "Place organic compost."
+      "fallback": "Place organic compost and let it turn into rich soil."
     },
     "frame": "task",
     "show_toast": true,

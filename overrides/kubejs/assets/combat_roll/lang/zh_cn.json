@@ -1,0 +1,14 @@
+{
+  "combat_roll.mod_name": "战斗冲刺",
+  "keybinds.combat_roll.roll": "冲刺",
+  "gui.combat_roll.config_menu": "战斗冲刺设置",
+  "enchantment.combat_roll.longfooted.desc": "提高冲刺速度，增加冲刺距离",
+  "enchantment.combat_roll.acrobat.desc": "缩短冲刺充能时间",
+  "enchantment.combat_roll.multi_roll": "多重冲刺",
+  "enchantment.combat_roll.multi_roll.desc": "增加冲刺次数",
+  "attribute.name.combat_roll.distance": "冲刺距离",
+  "attribute.name.combat_roll.count": "额外冲刺次数",
+  "attribute.name.combat_roll.recharge": "冲刺充能速度",
+  "text.autoconfig.combat_roll.title": "战斗冲刺",
+  "text.autoconfig.combat_roll.option.client.playRollSound": "播放冲刺音效"
+}

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.pot.description",
-      "fallback": "Place a cooking pot."
+      "fallback": "Place a cooking pot with a heat source underneath."
     },
     "frame": "task",
     "show_toast": true,
@@ -35,5 +35,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:farm/campfire"
+  "parent": "letstogether:farm/cutting"
 }

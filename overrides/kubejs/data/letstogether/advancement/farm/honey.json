@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.honey.description",
-      "fallback": "Use a campfire to calm the bees, then collect honey."
+      "fallback": "Use a campfire below a hive to safely collect honey."
     },
     "frame": "task",
     "show_toast": true,
@@ -46,5 +46,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:farm/breed"
+  "parent": "letstogether:farm/campfire"
 }

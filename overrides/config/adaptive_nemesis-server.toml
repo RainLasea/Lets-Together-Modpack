@@ -2,12 +2,12 @@
 #Difficulty base multiplier - controls overall difficulty scaling
 # Default: 0.5
 # Range: 0.1 ~ 20.0
-difficultyBaseMultiplier = 0.4
+difficultyBaseMultiplier = 0.2
 
 [trueDamage]
 	#是否启用真实伤害转化 - 针对高护甲玩家的铁乌龟终结者机制
 	#Enable true damage conversion - anti-turtle mechanism for high armor players
-	enableTrueDamage = true
+	enableTrueDamage = false
 	#低护甲阈值
 	# Default: 20
 	# Range: 0 ~ 100
@@ -40,7 +40,7 @@ difficultyBaseMultiplier = 0.4
 [boss]
 	#是否启用 Boss 伤害上限 - 防止玩家秒杀 Boss
 	#Enable boss damage cap - prevents players from one-shotting bosses
-	enableBossDamageCap = true
+	enableBossDamageCap = false
 	#Boss 单次受到的伤害上限
 	#Boss damage cap per hit
 	# Default: 100.0
@@ -49,11 +49,11 @@ difficultyBaseMultiplier = 0.4
 	#Boss 生命值额外倍率
 	# Default: 5.0
 	# Range: 1.0 ~ 20.0
-	bossHealthMultiplier = 4.5
+	bossHealthMultiplier = 1.0
 	#Boss 伤害额外倍率
 	# Default: 3.0
 	# Range: 1.0 ~ 20.0
-	bossDamageMultiplier = 2.7
+	bossDamageMultiplier = 1.0
 	#不受Boss限伤影响的实体ID列表（逗号分隔），例如：minecraft:zombie,minecraft:skeleton
 	#Entity IDs excluded from boss damage cap (comma-separated), e.g.: minecraft:zombie,minecraft:skeleton
 	bossDamageCapExclusions = ""
@@ -70,29 +70,29 @@ difficultyBaseMultiplier = 0.4
 	#浮动范围最小值 (0.8 = 80%)
 	# Default: 0.8
 	# Range: 0.1 ~ 1.0
-	floatMin = 0.8
+	floatMin = 0.7
 	#浮动范围最大值 (1.2 = 120%)
 	# Default: 1.2
 	# Range: 1.0 ~ 5.0
-	floatMax = 1.2
+	floatMax = 1.1
 	#连续击杀时浮动倍数增加量 (0.1 = +10%)
 	# Default: 0.1
 	# Range: 0.0 ~ 1.0
-	killStreakMultiplierIncrease = 0.1
+	killStreakMultiplierIncrease = 0.03
 	#频繁死亡时浮动倍数减少量 (0.15 = -15%)
 	# Default: 0.15
 	# Range: 0.0 ~ 1.0
-	deathStreakMultiplierDecrease = 0.15
+	deathStreakMultiplierDecrease = 0.2
 	#长时间未战斗后重置浮动倍数的时间（分钟）
 	# Default: 10
 	# Range: 1 ~ 60
-	floatResetTimeMinutes = 10
+	floatResetTimeMinutes = 5
 	#是否启用基于时间的空闲衰减
 	enableIdleDecay = true
 	#空闲衰减速率 - 每分钟自动降低的倍率 (0.02 = 每分钟降低2%)
 	# Default: 0.02
 	# Range: 0.0 ~ 0.5
-	idleDecayRate = 0.02
+	idleDecayRate = 0.03
 	#空闲衰减检查间隔（秒）
 	# Default: 5
 	# Range: 1 ~ 60
@@ -119,11 +119,11 @@ difficultyBaseMultiplier = 0.4
 	#新手保护默认持续时间（分钟）
 	# Default: 30
 	# Range: 0 ~ 120
-	newbieProtectionDuration = 30
+	newbieProtectionDuration = 60
 	#新手保护时怪物属性减免比例 (0.3 = -30%)
 	# Default: 0.3
 	# Range: 0.0 ~ 1.0
-	newbieProtectionReduction = 0.3
+	newbieProtectionReduction = 0.5
 	#首次死亡增加的保护时间（分钟）
 	# Default: 10
 	# Range: 0 ~ 60
@@ -131,7 +131,7 @@ difficultyBaseMultiplier = 0.4
 	#连续死亡次数触发强制保护的阈值
 	# Default: 3
 	# Range: 1 ~ 10
-	deathStreakThreshold = 3
+	deathStreakThreshold = 2
 
 [enemyBonusCaps]
 	#是否启用敌人加成上限 - 防止敌人属性无限增长
@@ -140,35 +140,35 @@ difficultyBaseMultiplier = 0.4
 	#血量加成上限倍率 (5.0 = 500%)
 	# Default: 5.0
 	# Range: 1.0 ~ 100.0
-	maxHealthMultiplier = 5.0
+	maxHealthMultiplier = 2.0
 	#伤害加成上限倍率 (5.0 = 500%)
 	# Default: 5.0
 	# Range: 1.0 ~ 100.0
-	maxDamageMultiplier = 5.0
+	maxDamageMultiplier = 1.5
 	#护甲加成上限倍率 (3.0 = 300%)
 	# Default: 3.0
 	# Range: 1.0 ~ 100.0
-	maxArmorMultiplier = 3.0
+	maxArmorMultiplier = 1.25
 	#法术强度加成上限倍率 (4.0 = 400%)
 	# Default: 4.0
 	# Range: 1.0 ~ 100.0
-	maxSpellPowerMultiplier = 4.0
+	maxSpellPowerMultiplier = 1.5
 	#法术抗性加成上限倍率 (3.0 = 300%)
 	# Default: 3.0
 	# Range: 1.0 ~ 100.0
-	maxSpellResistMultiplier = 3.0
+	maxSpellResistMultiplier = 1.25
 	#受击抗性加成上限倍率 (2.0 = 200%)
 	# Default: 2.0
 	# Range: 1.0 ~ 100.0
-	maxHitResistMultiplier = 2.0
+	maxHitResistMultiplier = 1.25
 	#击倒抗性加成上限倍率 (2.0 = 200%)
 	# Default: 2.0
 	# Range: 1.0 ~ 100.0
-	maxKnockdownResistMultiplier = 2.0
+	maxKnockdownResistMultiplier = 1.25
 	#耐力值加成上限倍率 (3.0 = 300%)
 	# Default: 3.0
 	# Range: 1.0 ~ 100.0
-	maxStaminaMultiplier = 3.0
+	maxStaminaMultiplier = 1.5
 
 [playerStrengthWeights]
 	#防御能力（护甲值、血量上限）评估权重
@@ -205,11 +205,11 @@ difficultyBaseMultiplier = 0.4
 	#随机分布最小因子 (0.7 = 基础值的70%)
 	# Default: 0.7
 	# Range: 0.1 ~ 1.0
-	randomMinFactor = 0.7
+	randomMinFactor = 0.9
 	#随机分布最大因子 (1.3 = 基础值的130%)
 	# Default: 1.3
 	# Range: 1.0 ~ 2.0
-	randomMaxFactor = 1.3
+	randomMaxFactor = 1.1
 	#是否固定移动速度加成为0 - 防止怪物跑得太快
 	#Fix movement speed bonus to zero - prevents mobs from running too fast
 	fixSpeedBonusToZero = true
@@ -232,7 +232,7 @@ difficultyBaseMultiplier = 0.4
 [enchantmentScaling]
 	#是否启用怪物装备/附魔强化 - 难度越高，怪物装备越好、附魔等级越高
 	#Enable mob equipment/enchantment scaling - higher difficulty = better gear and enchants
-	enableEnchantmentScaling = true
+	enableEnchantmentScaling = false
 	#附魔概率基础值 (0.2 = 20%)
 	# Default: 0.2
 	# Range: 0.0 ~ 1.0
@@ -313,7 +313,7 @@ difficultyBaseMultiplier = 0.4
 [worldStage]
 	#是否启用世界阶段系统 - 击杀Boss后永久提升世界难度
 	#Enable world stage system - permanently increase difficulty after boss kills
-	enableWorldStage = true
+	enableWorldStage = false
 	#每个世界阶段的难度倍率增量 (0.5 = 每个阶段+50%怪物强度)
 	#Multiplier increment per world stage (0.5 = +50% enemy strength per stage)
 	# Default: 0.5
@@ -391,7 +391,7 @@ difficultyBaseMultiplier = 0.4
 
 [nemesis]
 	#是否启用宿敌日常生成系统
-	enableNemesisSpawn = true
+	enableNemesisSpawn = false
 	#宿敌生成概率 (0.01 = 1%)
 	# Default: 0.01
 	# Range: 0.0 ~ 1.0
@@ -435,7 +435,7 @@ difficultyBaseMultiplier = 0.4
 
 [invasion]
 	#是否启用入侵事件系统
-	enableInvasion = true
+	enableInvasion = false
 	#入侵事件自然触发概率（每分钟）
 	# Default: 0.05
 	# Range: 0.0 ~ 1.0

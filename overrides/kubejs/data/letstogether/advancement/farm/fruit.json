@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.fruit.description",
-      "fallback": "Collect all of Primal's exotic fruits."
+      "fallback": "Collect every exotic fruit. Explore different forests for more than apples."
     },
     "frame": "goal",
     "show_toast": true,
@@ -40,5 +40,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:farm/seeds"
+  "parent": "letstogether:farm/tap"
 }

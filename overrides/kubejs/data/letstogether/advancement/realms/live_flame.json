@@ -27,5 +27,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:realms/lantern"
+  "parent": "letstogether:realms/brush"
 }

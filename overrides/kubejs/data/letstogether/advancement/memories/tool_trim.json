@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:netherite_sword"
+      "id": "minecraft:iron_pickaxe"
     },
     "title": {
       "translate": "advancements.letstogether.memories.tool_trim.title",
@@ -37,5 +37,11 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:memories/rune"
+  "parent": "letstogether:memories/root",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tooltrims"
+    }
+  ]
 }

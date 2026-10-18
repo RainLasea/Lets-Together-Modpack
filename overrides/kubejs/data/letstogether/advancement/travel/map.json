@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.map.description",
-      "fallback": "Obtain a filled map."
+      "fallback": "Obtain a filled map to keep track of where you've been."
     },
     "frame": "task",
     "show_toast": true,
@@ -36,5 +36,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:travel/root"
+  "parent": "letstogether:travel/atlas"
 }

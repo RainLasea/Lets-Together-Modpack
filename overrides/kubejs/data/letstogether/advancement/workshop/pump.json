@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.pump.description",
-      "fallback": "Power a mechanical pump."
+      "fallback": "Power a mechanical pump for your pipe network."
     },
     "frame": "task",
     "show_toast": true,

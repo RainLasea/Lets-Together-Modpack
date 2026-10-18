@@ -110,6 +110,19 @@
       "fileSize": 37653
     },
     {
+      "path": "mods/better-clouds-1.13.11+1.21.1-neoforge.jar",
+      "hashes": {
+        "sha1": "949fa76046ac2303c05f9fdcda782eb22e4d3683",
+        "sha512": "b8d6946e99965a4037fd5c83a8aa8dc53b6b3360aa73be0e9a579088a8dd923d06ffadcda61e737ca63d6db5afe64a5b5ca7f2bbe399216da65ac46ae2e8cf7b"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/9005/637/better-clouds-1.13.11%2b1.21.1-neoforge.jar",
+        "https://edge.forgecdn.net/files/9005/637/better-clouds-1.13.11%2b1.21.1-neoforge.jar",
+        "https://cdn.modrinth.com/data/5srFLIaK/versions/UvRCtZxT/better-clouds-1.13.11%2B1.21.1-neoforge.jar"
+      ],
+      "fileSize": 817079
+    },
+    {
       "path": "mods/better-trees-1.9.3.jar",
       "hashes": {
         "sha1": "06275db9fe2c9a29a222473ad3079ba2b92a2f6f",
@@ -314,6 +327,17 @@
       "fileSize": 410690
     },
     {
+      "path": "mods/customskyboxes-neoforge-mc1.21.1-1.0.4.jar",
+      "hashes": {
+        "sha1": "78db38d0a89ab6718fd2ad6ce20e8d526a4ab0d3",
+        "sha512": "1c7a61f0f688893300a8b8b9d64e3b90f2059818dd3250852f2baf1dd115ba1c6d13ac2a21f00a5d16322f50dfdf5a0fa3cf0cedaa7d5a9d411213f81b74b434"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/PJflrYWw/versions/uBg33FQg/customskyboxes-neoforge-mc1.21.1-1.0.4.jar"
+      ],
+      "fileSize": 301375
+    },
+    {
       "path": "mods/Data_Anchor-neoforge-1.21.1-2.0.0.17.jar",
       "hashes": {
         "sha1": "8794eb858535764839e1c1299d3f3ba82d275ad0",
@@ -375,6 +399,19 @@
         "https://cdn.modrinth.com/data/fRiHVvU7/versions/5sIPA1To/emi-1.1.24%2B1.21.1%2Bneoforge.jar"
       ],
       "fileSize": 1111538
+    },
+    {
+      "path": "mods/emi_loot-0.7.9+1.21+neoforge.jar",
+      "hashes": {
+        "sha1": "bd0326eeda721c87a29efd78f9a52f46d572392c",
+        "sha512": "9c67ff502da7a94ef7707c144deb4ec6472f445e99cc8eab30b77f22d886a86b8793338452fe394296f3132ed4d37271d475af184e3a9519ddebdad1a82eecf7"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7417/271/emi_loot-0.7.9%2b1.21%2bneoforge.jar",
+        "https://edge.forgecdn.net/files/7417/271/emi_loot-0.7.9%2b1.21%2bneoforge.jar",
+        "https://cdn.modrinth.com/data/qbbO7Jns/versions/QXkODMCT/emi_loot-0.7.9%2B1.21%2Bneoforge.jar"
+      ],
+      "fileSize": 465870
     },
     {
       "path": "mods/endermanoverhaul-neoforge-1.21.1-2.0.3.jar",
@@ -698,17 +735,6 @@
       "fileSize": 462255
     },
     {
-      "path": "mods/irons_spellbooks-1.21.1-3.16.3.jar",
-      "hashes": {
-        "sha1": "e8832385c01db56b9fcb19c48fcedc76a3a70d92",
-        "sha512": "fd782f98c6c59b193c4832f33775291d2a7e639e1e23dd47510bfb494d99d182bec1253566b9394f96c733a0d0108be34bd729614b82dc29e55e096fdeb96f5b"
-      },
-      "downloads": [
-        "https://cdn.modrinth.com/data/s4OWxYQQ/versions/slKLosTb/irons_spellbooks-1.21.1-3.16.3.jar"
-      ],
-      "fileSize": 13890045
-    },
-    {
       "path": "mods/item_descriptions-2.8.0+1.21.1-neoforge.jar",
       "hashes": {
         "sha1": "fd8df1a7398539d66ecbcf406d22b8408d2d4808",
@@ -785,6 +811,17 @@
         "https://cdn.modrinth.com/data/zfbCkvdZ/versions/rCSmCZpX/kambrik-neoforge-8.0.0-beta.2.jar"
       ],
       "fileSize": 436428
+    },
+    {
+      "path": "mods/KeybindAtlas-v1.4.0-mc1.21.1-neoforge.jar",
+      "hashes": {
+        "sha1": "5885143a620e11657af2b7f06ce94b819d6aec3b",
+        "sha512": "7ff490f071c6f9befe6a6a79f198e89056ffe76cfac56db5b6f17fcfb76b10aa80ee89225ff54df35c24d85ea5aacec462b458f3258525ff6af972ddce03ef13"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/fokFjwwh/versions/UbE4gXrR/KeybindAtlas-v1.4.0-mc1.21.1-neoforge.jar"
+      ],
+      "fileSize": 416296
     },
     {
       "path": "mods/kilagraph-neoforge-1.21.1-21.1.0.15.jar",
@@ -1032,19 +1069,6 @@
       "fileSize": 73938
     },
     {
-      "path": "mods/musicnotification-neoforge-3.3.1+mc1.21.1.jar",
-      "hashes": {
-        "sha1": "d3f9952f7827386ee2fc81f71b9932e5c2c21ad6",
-        "sha512": "1d00ae6ba09f05743015c0da7bb129b2e479231349153390963610d708da65fe2e2854910e2e1f60ec4b87702f2f2e266b29a20c672f73c0b658434a5376eeda"
-      },
-      "downloads": [
-        "https://mediafilez.forgecdn.net/files/8628/797/musicnotification-neoforge-3.3.1%2bmc1.21.1.jar",
-        "https://edge.forgecdn.net/files/8628/797/musicnotification-neoforge-3.3.1%2bmc1.21.1.jar",
-        "https://cdn.modrinth.com/data/A4YQgwzz/versions/ZQ4seOu5/musicnotification-neoforge-3.3.1%2Bmc1.21.1.jar"
-      ],
-      "fileSize": 166866
-    },
-    {
       "path": "mods/mutil-1.21.1-7.0.0.jar",
       "hashes": {
         "sha1": "45d74feca7e6695a904094e83acf0c852e3173a2",
@@ -1056,17 +1080,6 @@
         "https://cdn.modrinth.com/data/HWHl8Evb/versions/uWdZAndC/mutil-1.21.1-7.0.0.jar"
       ],
       "fileSize": 96836
-    },
-    {
-      "path": "mods/neoorigins-2.2.29+1.21.1.jar",
-      "hashes": {
-        "sha1": "5d3331ba143a0ea33cc6f1881c098b33a81cb616",
-        "sha512": "0c9ee9c66e36c48ff2e8404c261dc246a37088d1939fdb2b6d3b47acc14b2b88e1c7385fce207bf39147c911993c5b2ad1c8f785ea832a6fc839da681057bd29"
-      },
-      "downloads": [
-        "https://cdn.modrinth.com/data/RUtQ9kfe/versions/cA9nVTuh/neoorigins-2.2.29%2B1.21.1.jar"
-      ],
-      "fileSize": 12270699
     },
     {
       "path": "mods/nomansland-1.5.12.jar",
@@ -1945,6 +1958,30 @@
         "https://edge.forgecdn.net/files/5802/32/hotai-2.0.jar"
       ],
       "fileSize": 137100
+    },
+    {
+      "path": "mods/irons_spellbooks-1.21.1-3.16.3.jar",
+      "hashes": {
+        "sha1": "017fd8140c477f9ae602cf95594f1c23bef1d6e3",
+        "sha512": "2fe112061ecbdf3fc85400404218dbca04fe14e775eb55c626c57274001253b54a2515f5dd4bd7f5672547afe850bc1fbd062b113bd3c96c3867af068da74a97"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/8680/204/irons_spellbooks-1.21.1-3.16.3.jar",
+        "https://edge.forgecdn.net/files/8680/204/irons_spellbooks-1.21.1-3.16.3.jar"
+      ],
+      "fileSize": 13890046
+    },
+    {
+      "path": "mods/key_binding_hider-neoforge-1.2.1-1.21.1.jar",
+      "hashes": {
+        "sha1": "fceb40ee0f85c5969dfec8a322cecbd28b89ec16",
+        "sha512": "615b28bb30652b947354cb0d24956d12d3f93c6ed3182fa7bfb75d257b3f80fb0d4652b2644035fa62f5d985be85cd9abbd1d614d1e05861a2865833cb6c4955"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7670/685/key_binding_hider-neoforge-1.2.1-1.21.1.jar",
+        "https://edge.forgecdn.net/files/7670/685/key_binding_hider-neoforge-1.2.1-1.21.1.jar"
+      ],
+      "fileSize": 38980
     },
     {
       "path": "mods/kubejs-neoforge-2101.7.2-build.377.jar",

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.realms.sanctum_compass.description",
-      "fallback": "Activate a sanctum compass."
+      "fallback": "Activate a sanctum compass to search for a sanctum."
     },
     "frame": "task",
     "show_toast": true,

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.straight_road.description",
-      "fallback": "Chart a total of 5 km of roads with Via Romana."
+      "fallback": "Chart a total of 5 km of roads."
     },
     "frame": "goal",
     "show_toast": true,

@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "id": "quark:backpack"
+    },
+    "title": {
+      "translate": "advancements.letstogether.home.backpack.title",
+      "fallback": "More Pockets"
+    },
+    "description": {
+      "translate": "advancements.letstogether.home.backpack.description",
+      "fallback": "Obtain a backpack. Make room on your back before filling it with loot."
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "item_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "quark:backpack"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "item_0"
+    ]
+  ],
+  "sends_telemetry_event": false,
+  "parent": "letstogether:home/iron"
+}

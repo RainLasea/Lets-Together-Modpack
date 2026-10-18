@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.knife.description",
-      "fallback": "Obtain any Farmer's Delight knife."
+      "fallback": "Obtain a flint, iron, gold, diamond or netherite knife for cutting ingredients and gathering straw."
     },
     "frame": "task",
     "show_toast": true,

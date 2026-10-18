@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.home.mailbox.title",
-      "fallback": "You've Got a Mailbox"
+      "fallback": "Leave a Message"
     },
     "description": {
       "translate": "advancements.letstogether.home.mailbox.description",
-      "fallback": "Place a mailbox."
+      "fallback": "Place a mailbox for letters from friends further away."
     },
     "frame": "task",
     "show_toast": true,
@@ -39,5 +39,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:home/root"
+  "parent": "letstogether:home/sleep"
 }

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.realms.nether.description",
-      "fallback": "Enter the Nether."
+      "fallback": "Enter the Nether. Mark your portal before wandering off."
     },
     "frame": "task",
     "show_toast": true,

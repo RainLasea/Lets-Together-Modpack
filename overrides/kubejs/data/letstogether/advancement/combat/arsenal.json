@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.combat.arsenal.description",
-      "fallback": "Collect all 7 guns from Iron's Artifice."
+      "fallback": "Collect a flintlock, musket, blunderbuss, blackpowder revolver, six-shooter, arquebus and clockwork rifle."
     },
     "frame": "challenge",
     "show_toast": true,

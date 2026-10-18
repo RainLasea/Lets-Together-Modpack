@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.windmill.description",
-      "fallback": "Assemble a windmill."
+      "fallback": "Assemble a windmill for another source of power."
     },
     "frame": "task",
     "show_toast": true,

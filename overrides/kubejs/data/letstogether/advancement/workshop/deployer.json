@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.deployer.description",
-      "fallback": "Use a deployer."
+      "fallback": "Use a deployer to carry out an operation."
     },
     "frame": "task",
     "show_toast": true,

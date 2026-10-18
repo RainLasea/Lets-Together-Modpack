@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.skeleton_dungeon.description",
-      "fallback": "Enter a skeleton dungeon from YUNG's Better Dungeons."
+      "fallback": "Enter a skeleton dungeon. Bring a shield."
     },
     "frame": "task",
     "show_toast": true,

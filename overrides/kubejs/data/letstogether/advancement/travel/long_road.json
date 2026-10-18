@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.long_road.description",
-      "fallback": "Travel a total of 5 km along charted Via Romana roads."
+      "fallback": "Travel a total of 5 km along charted roads."
     },
     "frame": "goal",
     "show_toast": true,

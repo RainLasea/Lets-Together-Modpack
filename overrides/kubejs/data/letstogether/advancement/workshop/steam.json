@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.steam.description",
-      "fallback": "Build and power a steam engine."
+      "fallback": "Build and power a steam engine. Check the water, heat and connections."
     },
     "frame": "goal",
     "show_toast": true,
@@ -27,5 +27,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:workshop/wheel"
+  "parent": "letstogether:workshop/pump"
 }

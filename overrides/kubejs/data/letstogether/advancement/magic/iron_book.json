@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.magic.iron_book.description",
-      "fallback": "Obtain an Ironbound Tome."
+      "fallback": "Obtain an Ironbound Tome and equip it in your spell book slot."
     },
     "frame": "task",
     "show_toast": true,
@@ -36,5 +36,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:magic/equip"
+  "parent": "letstogether:magic/inscription_table"
 }

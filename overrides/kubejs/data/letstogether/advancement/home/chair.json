@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.home.chair.title",
-      "fallback": "Take a Seat"
+      "fallback": "Off the Floor"
     },
     "description": {
       "translate": "advancements.letstogether.home.chair.description",
-      "fallback": "Place a Handcrafted oak chair."
+      "fallback": "Place an oak chair."
     },
     "frame": "task",
     "show_toast": true,

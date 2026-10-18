@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.feast.description",
-      "fallback": "Place a feast to share."
+      "fallback": "Place a feast to share. Invite someone before eating the whole thing."
     },
     "frame": "goal",
     "show_toast": true,
@@ -95,5 +95,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:farm/pot"
+  "parent": "letstogether:farm/nourished"
 }

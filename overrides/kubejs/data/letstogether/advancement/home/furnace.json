@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.home.furnace.description",
-      "fallback": "Obtain a furnace."
+      "fallback": "Obtain a furnace for smelting ore and cooking your first meal."
     },
     "frame": "task",
     "show_toast": true,

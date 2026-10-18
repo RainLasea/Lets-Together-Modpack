@@ -2,8 +2,8 @@
 // Server commands handle playback. This script verifies real resources and confirms real runtimes.
 ;(function () {
     var protocol = 'ancient-altar-v1'
-    var normalId = 'lets_together:ancient_altar'
-    var reducedId = 'lets_together:ancient_altar_no_post'
+    var normalId = 'letstogether:ancient_altar'
+    var reducedId = 'letstogether:ancient_altar_no_post'
     var helper = null
     var executor = null
     var positionClass = null

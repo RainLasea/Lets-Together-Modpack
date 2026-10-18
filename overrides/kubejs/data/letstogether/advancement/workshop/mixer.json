@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.mixer.description",
-      "fallback": "Put a mechanical mixer to work."
+      "fallback": "Put a mechanical mixer to work. Check that it has enough speed."
     },
     "frame": "task",
     "show_toast": true,
@@ -27,5 +27,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:workshop/press"
+  "parent": "letstogether:workshop/wheel"
 }

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.crushing.description",
-      "fallback": "Process an item with crushing wheels."
+      "fallback": "Process an item with crushing wheels. Keep your hands out."
     },
     "frame": "task",
     "show_toast": true,
@@ -27,5 +27,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:workshop/press"
+  "parent": "letstogether:workshop/brass"
 }

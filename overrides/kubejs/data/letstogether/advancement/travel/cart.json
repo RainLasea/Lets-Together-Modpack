@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.cart.description",
-      "fallback": "Obtain an oak supply cart."
+      "fallback": "Obtain an oak supply cart for hauling your finds home."
     },
     "frame": "task",
     "show_toast": true,

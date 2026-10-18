@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "bountiful:bounty"
+      "id": "minecraft:paper"
     },
     "title": {
       "translate": "advancements.letstogether.combat.bounty_done.title",
@@ -27,5 +27,11 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:combat/bounty"
+  "parent": "letstogether:combat/bounty",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountiful"
+    }
+  ]
 }

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.magic.catacombs.description",
-      "fallback": "Enter a catacomb from Iron's Spells 'n Spellbooks."
+      "fallback": "Enter a catacomb. Bring equipment; the residents may not welcome you."
     },
     "frame": "goal",
     "show_toast": true,

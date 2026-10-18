@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.road.description",
-      "fallback": "Chart a road connection with Via Romana."
+      "fallback": "Chart a road connection between places you visit."
     },
     "frame": "task",
     "show_toast": true,
@@ -27,5 +27,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:travel/map"
+  "parent": "letstogether:travel/atlas"
 }

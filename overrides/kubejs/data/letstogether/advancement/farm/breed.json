@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.breed.description",
-      "fallback": "Breed a pair of animals."
+      "fallback": "Breed a pair of animals using their favorite food."
     },
     "frame": "task",
     "show_toast": true,

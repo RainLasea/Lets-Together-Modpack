@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.magic.inscription_table.description",
-      "fallback": "Obtain an inscription table to unlock the mana display."
+      "fallback": "Obtain an inscription table to unlock the mana display. Next, look for ink and a spell book."
     },
     "frame": "task",
     "show_toast": true,

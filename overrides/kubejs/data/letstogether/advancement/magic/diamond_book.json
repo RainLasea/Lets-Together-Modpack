@@ -36,5 +36,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:magic/gold_book"
+  "parent": "letstogether:magic/anvil"
 }

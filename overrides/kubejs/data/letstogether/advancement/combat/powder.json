@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.combat.powder.description",
-      "fallback": "Obtain blackpowder."
+      "fallback": "Obtain blackpowder for your firearms."
     },
     "frame": "task",
     "show_toast": true,
@@ -34,5 +34,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:combat/root"
+  "parent": "letstogether:combat/armor"
 }

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.precision.description",
-      "fallback": "Obtain a precision mechanism."
+      "fallback": "Obtain a precision mechanism. Let it finish every processing step."
     },
     "frame": "goal",
     "show_toast": true,

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.crafter.description",
-      "fallback": "Complete a recipe with mechanical crafters."
+      "fallback": "Complete a recipe with mechanical crafters. Check their connections first."
     },
     "frame": "task",
     "show_toast": true,

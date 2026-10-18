@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.magic.equip.description",
-      "fallback": "Equip a spell book in the spellbook Curios slot."
+      "fallback": "Equip a spell book in its accessory slot. Carrying it in your inventory won't count."
     },
     "frame": "task",
     "show_toast": true,
@@ -34,5 +34,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:magic/inscription_table"
+  "parent": "letstogether:magic/iron_book"
 }

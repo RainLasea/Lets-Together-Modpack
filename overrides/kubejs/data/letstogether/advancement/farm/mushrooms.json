@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.mushrooms.description",
-      "fallback": "Obtain any mature mushroom colony."
+      "fallback": "Obtain a mature mushroom colony. Try growing mushrooms on rich soil."
     },
     "frame": "task",
     "show_toast": true,

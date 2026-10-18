@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.realms.elytra.description",
-      "fallback": "Obtain an elytra."
+      "fallback": "Obtain an elytra. Bring fireworks for the trip home."
     },
     "frame": "goal",
     "show_toast": true,

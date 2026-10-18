@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.memories.repair.description",
-      "fallback": "Repair an item with zirconia from Caverns & Chasms."
+      "fallback": "Repair an item with zirconia."
     },
     "frame": "task",
     "show_toast": true,
@@ -32,5 +32,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:memories/diamond_heart"
+  "parent": "letstogether:memories/root"
 }

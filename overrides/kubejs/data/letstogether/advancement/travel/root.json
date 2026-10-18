@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.root.description",
-      "fallback": "Explore the world."
+      "fallback": "Pack your atlas and supplies. Choose a route through riding, ruins and other worlds."
     },
     "frame": "task",
     "show_toast": false,

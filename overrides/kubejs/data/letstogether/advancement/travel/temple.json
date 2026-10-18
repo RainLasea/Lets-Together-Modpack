@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.temple.description",
-      "fallback": "Enter a YUNG's Better Desert Temple."
+      "fallback": "Enter a desert temple. Bring lighting and look beyond the chests."
     },
     "frame": "task",
     "show_toast": true,
@@ -40,5 +40,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:travel/map"
+  "parent": "letstogether:travel/atlas"
 }

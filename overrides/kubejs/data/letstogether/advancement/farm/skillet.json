@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.skillet.description",
-      "fallback": "Place a skillet while sneaking."
+      "fallback": "Place a skillet while sneaking, then give it a heat source."
     },
     "frame": "task",
     "show_toast": true,

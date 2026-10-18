@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.realms.blaze.description",
-      "fallback": "Obtain a blaze rod."
+      "fallback": "Obtain a blaze rod for brewing and finding the stronghold."
     },
     "frame": "task",
     "show_toast": true,

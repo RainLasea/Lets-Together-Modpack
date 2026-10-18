@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.farm.chef.description",
-      "fallback": "Eat every meal listed in Farmer's Delight's cooking advancement."
+      "fallback": "Eat all 27 dishes, from cooked rice and salads to soups, pasta and feast servings."
     },
     "frame": "challenge",
     "show_toast": true,
@@ -318,7 +318,7 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:farm/feast",
+  "parent": "letstogether:farm/nourished",
   "rewards": {
     "experience": 50
   }

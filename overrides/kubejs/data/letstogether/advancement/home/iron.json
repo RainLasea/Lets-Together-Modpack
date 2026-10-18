@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.home.iron.title",
-      "fallback": "Strike While It's Hot"
+      "fallback": "Moving Past Stone"
     },
     "description": {
       "translate": "advancements.letstogether.home.iron.description",
-      "fallback": "Obtain an iron ingot."
+      "fallback": "Obtain an iron ingot. Tools and armor are a good place to spend it."
     },
     "frame": "task",
     "show_toast": true,

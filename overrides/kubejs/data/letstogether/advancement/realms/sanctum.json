@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.realms.sanctum.description",
-      "fallback": "Find a sanctum from Jaden's Nether Expansion."
+      "fallback": "Find a sanctum. Check your supplies before going in."
     },
     "frame": "goal",
     "show_toast": true,

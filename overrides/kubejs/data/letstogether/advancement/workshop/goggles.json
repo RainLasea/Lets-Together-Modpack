@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.goggles.description",
-      "fallback": "Obtain aviator's goggles."
+      "fallback": "Obtain aviator's goggles for your next flying project."
     },
     "frame": "task",
     "show_toast": true,
@@ -34,5 +34,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:workshop/root"
+  "parent": "letstogether:workshop/brass"
 }

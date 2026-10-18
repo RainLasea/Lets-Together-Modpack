@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.travel.atlas.title",
-      "fallback": "Bound for Anywhere"
+      "fallback": "Special Delivery"
     },
     "description": {
       "translate": "advancements.letstogether.travel.atlas.description",
-      "fallback": "Obtain an Overworld atlas."
+      "fallback": "Obtain an Overworld atlas. On your first visit, a pigeon brings you one."
     },
     "frame": "goal",
     "show_toast": true,
@@ -36,5 +36,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:travel/map"
+  "parent": "letstogether:travel/root"
 }

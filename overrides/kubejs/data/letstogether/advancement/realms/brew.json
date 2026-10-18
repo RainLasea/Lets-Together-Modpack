@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.realms.brew.description",
-      "fallback": "Brew a potion."
+      "fallback": "Brew a potion for your next trip."
     },
     "frame": "task",
     "show_toast": true,

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.memories.family.description",
-      "fallback": "Use a camera stand to photograph a player, a tamed cat, and a tamed wolf in one frame."
+      "fallback": "Use a camera stand to photograph a player, a tamed cat and a tamed wolf in one frame."
     },
     "frame": "goal",
     "show_toast": true,
@@ -63,5 +63,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:memories/print"
+  "parent": "letstogether:memories/camera"
 }

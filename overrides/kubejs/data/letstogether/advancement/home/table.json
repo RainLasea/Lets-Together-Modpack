@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.home.table.description",
-      "fallback": "Place a Handcrafted oak table."
+      "fallback": "Place an oak table for the food you've been cooking."
     },
     "frame": "task",
     "show_toast": true,

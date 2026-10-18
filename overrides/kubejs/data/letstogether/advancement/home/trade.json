@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.home.trade.description",
-      "fallback": "Trade with a villager."
+      "fallback": "Trade with a villager. Get to know the neighbors before recruiting help."
     },
     "frame": "task",
     "show_toast": true,
@@ -27,5 +27,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:home/guard"
+  "parent": "letstogether:home/workbench"
 }

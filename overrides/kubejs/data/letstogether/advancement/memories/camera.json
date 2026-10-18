@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.memories.camera.description",
-      "fallback": "Obtain a camera."
+      "fallback": "Obtain a camera, then get some film."
     },
     "frame": "task",
     "show_toast": true,

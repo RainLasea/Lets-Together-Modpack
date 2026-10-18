@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.combat.totem.description",
-      "fallback": "Activate a totem of undying."
+      "fallback": "Activate a totem of undying. Pack some healing for next time."
     },
     "frame": "goal",
     "show_toast": true,

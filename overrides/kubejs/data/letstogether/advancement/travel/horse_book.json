@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.horse_book.description",
-      "fallback": "Obtain the Stable Handbook."
+      "fallback": "Obtain the Stable Handbook for help with horse care and homes."
     },
     "frame": "task",
     "show_toast": true,

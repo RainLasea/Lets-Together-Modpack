@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.home.workbench.title",
-      "fallback": "Getting Started"
+      "fallback": "Hands Off"
     },
     "description": {
       "translate": "advancements.letstogether.home.workbench.description",
-      "fallback": "Obtain a crafting table."
+      "fallback": "Obtain a crafting table. Start here for tools, a bed and your first kitchen."
     },
     "frame": "task",
     "show_toast": true,

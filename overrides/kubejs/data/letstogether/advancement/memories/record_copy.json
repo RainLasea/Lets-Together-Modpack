@@ -34,5 +34,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:memories/repair"
+  "parent": "letstogether:memories/root"
 }

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.root.description",
-      "fallback": "Machines and automation."
+      "fallback": "Start with andesite alloy and a water wheel, then build processing lines, trains and aircraft."
     },
     "frame": "task",
     "show_toast": false,

@@ -5,11 +5,11 @@
     },
     "title": {
       "translate": "advancements.letstogether.combat.dragon.title",
-      "fallback": "Even the Dragon"
+      "fallback": "What Comes After the Dragon?"
     },
     "description": {
       "translate": "advancements.letstogether.combat.dragon.description",
-      "fallback": "Defeat the ender dragon."
+      "fallback": "Defeat the ender dragon. The adventure tab still has places to go and creatures to meet."
     },
     "frame": "challenge",
     "show_toast": true,
@@ -38,7 +38,7 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:combat/armor",
+  "parent": "letstogether:combat/shield",
   "rewards": {
     "experience": 50
   }

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.realms.stronghold.description",
-      "fallback": "Find a stronghold. YUNG's Better Strongholds count too."
+      "fallback": "Find a stronghold by following Eyes of Ender. Bring blaze powder and ender pearls."
     },
     "frame": "task",
     "show_toast": true,
@@ -43,5 +43,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:realms/root"
+  "parent": "letstogether:realms/blaze"
 }

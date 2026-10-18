@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.home.radio.description",
-      "fallback": "Obtain a walkie-talkie."
+      "fallback": "Obtain a walkie-talkie. Agree on a channel before heading out."
     },
     "frame": "task",
     "show_toast": true,
@@ -36,5 +36,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:home/root"
+  "parent": "letstogether:home/mailbox"
 }

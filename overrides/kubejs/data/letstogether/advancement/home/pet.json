@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.home.pet.description",
-      "fallback": "Tame an animal."
+      "fallback": "Tame an animal. Remember to bring your new friend home."
     },
     "frame": "task",
     "show_toast": true,

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.magic.ink.description",
-      "fallback": "Obtain magical ink of any quality."
+      "fallback": "Obtain magical ink of any quality for making scrolls."
     },
     "frame": "task",
     "show_toast": true,

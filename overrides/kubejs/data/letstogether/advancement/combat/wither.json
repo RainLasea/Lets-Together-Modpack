@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.combat.wither.description",
-      "fallback": "Defeat a wither."
+      "fallback": "Defeat a wither. Leave yourself an escape route before summoning it."
     },
     "frame": "challenge",
     "show_toast": true,
@@ -38,7 +38,7 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:combat/armor",
+  "parent": "letstogether:combat/shield",
   "rewards": {
     "experience": 50
   }

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.travel.horse.description",
-      "fallback": "Tame a horse."
+      "fallback": "Tame a horse. Get on, get thrown off, try again."
     },
     "frame": "task",
     "show_toast": true,

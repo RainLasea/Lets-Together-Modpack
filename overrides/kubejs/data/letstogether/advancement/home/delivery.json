@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.home.delivery.description",
-      "fallback": "Successfully deliver a piece of mail with Envelope."
+      "fallback": "Successfully deliver a piece of mail."
     },
     "frame": "task",
     "show_toast": true,

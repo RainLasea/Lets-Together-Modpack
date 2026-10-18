@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.memories.wildlife.description",
-      "fallback": "Photograph every animal listed in Exposure's wildlife advancement."
+      "fallback": "Photograph all 19 animals: axolotl, bat, camel, frog, squid, glow squid, ocelot, parrot, rabbit, sniffer, turtle, bee, dolphin, fox, goat, llama, panda, polar bear and wolf."
     },
     "frame": "challenge",
     "show_toast": true,
@@ -306,7 +306,7 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:memories/photo",
+  "parent": "letstogether:memories/flash",
   "rewards": {
     "experience": 50
   }

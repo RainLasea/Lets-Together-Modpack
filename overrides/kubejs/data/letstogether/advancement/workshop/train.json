@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.train.description",
-      "fallback": "Assemble a train."
+      "fallback": "Assemble a train. Lay track and set up a station first."
     },
     "frame": "goal",
     "show_toast": true,
@@ -27,5 +27,5 @@
     ]
   ],
   "sends_telemetry_event": false,
-  "parent": "letstogether:workshop/brass"
+  "parent": "letstogether:workshop/steam"
 }

@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "advancements.letstogether.workshop.arm.description",
-      "fallback": "Have a mechanical arm move its first item."
+      "fallback": "Have a mechanical arm move its first item. Set its input and output points."
     },
     "frame": "task",
     "show_toast": true,
