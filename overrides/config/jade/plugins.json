@@ -47,6 +47,7 @@
     "villager_profession": true,
     "mob_breeding": true,
     "entity_health.icons_per_line": 10,
+    "fluid_storage.potion_effects": "OFF",
     "total_enchantment_power": true,
     "potion_effects": true,
     "painting": true,
@@ -77,8 +78,13 @@
     "block_properties": false,
     "mod_name": false
   },
-  "kaleidoscope_tavern": {
-    "barrel": true
+  "quality_food": {
+    "quality_block": true,
+    "quality_mob": true
+  },
+  "pikafishing": {
+    "kyogra_command": true,
+    "fish_crate_occupancy": true
   },
   "item_descriptions": {
     "block_descriptions": true,

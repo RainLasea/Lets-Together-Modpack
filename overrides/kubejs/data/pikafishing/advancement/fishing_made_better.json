@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "handson_fishing:rod"
+    },
+    "title": {
+      "translate": "advancements.pikafishing.fishing_made_better.title"
+    },
+    "description": {
+      "translate": "advancements.pikafishing.fishing_made_better.description"
+    },
+    "background": "minecraft:textures/block/spruce_planks.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain_fishing_rod": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "handson_fishing:rod"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "pikafishing:advancements/fishing_made_better"
+    ]
+  }
+}

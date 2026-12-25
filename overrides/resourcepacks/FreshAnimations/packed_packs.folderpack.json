@@ -1,0 +1,10 @@
+{
+  "module": true,
+  "packIds": [
+    "file/FreshAnimations/PA-FA-Compat-v1.zip",
+    "file/FreshAnimations/FA+Player_Expressions-v1.2.zip",
+    "file/FreshAnimations/FA+Player-v1.1.zip",
+    "file/FreshAnimations/FA+All_Extensions-v1.8.1.zip",
+    "file/FreshAnimations/FreshAnimations_v1.10.4.zip"
+  ]
+}

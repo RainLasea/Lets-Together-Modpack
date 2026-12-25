@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#c:foods/raw_meat",
+    "#c:foods/cooked_meat",
+    "#c:foods/raw_fish",
+    "#c:foods/cooked_fish",
+    { "id": "netherexp:hogham", "required": false },
+    { "id": "netherexp:cooked_hogham", "required": false },
+    { "id": "quark:crab_leg", "required": false },
+    { "id": "quark:cooked_crab_leg", "required": false },
+    { "id": "caverns_and_chasms:cavefish", "required": false },
+    { "id": "caverns_and_chasms:caviar", "required": false },
+    { "id": "farmersdelight:ham", "required": false },
+    { "id": "farmersdelight:smoked_ham", "required": false },
+    { "id": "netherexp:wraithing_flesh", "required": false }
+  ]
+}

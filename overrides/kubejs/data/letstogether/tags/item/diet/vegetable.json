@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:foods/vegetable",
+    { "id": "#c:foods/leafy_green", "required": false },
+    "minecraft:dried_kelp",
+    { "id": "farmersdelight:pumpkin_slice", "required": false },
+    { "id": "nomansland:grilled_mushrooms", "required": false }
+  ]
+}

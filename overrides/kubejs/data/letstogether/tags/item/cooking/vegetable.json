@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#c:foods/vegetable",
+    "#c:foods/leafy_green",
+    "#c:crops/cabbage",
+    "#c:crops/carrot",
+    "#c:crops/beetroot",
+    "#c:crops/potato",
+    "#c:crops/onion",
+    "#c:crops/tomato",
+    "farmersdelight:pumpkin_slice",
+    "minecraft:baked_potato"
+  ]
+}

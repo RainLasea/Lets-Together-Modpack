@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "#c:foods/cheese", "required": false },
+    { "id": "netherexp:glowcheese", "required": false }
+  ]
+}

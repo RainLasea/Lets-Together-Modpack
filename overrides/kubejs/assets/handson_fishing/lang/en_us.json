@@ -1,0 +1,6 @@
+{
+  "hint.handson_fishing.journal": "Open the Field Guide and select the tropical fish tab to learn how to fish.",
+  "message.handson_fishing.gate": "Check the Fish tab in the Field Guide for level %s requirements. %s",
+  "message.handson_fishing.new_kind": "New fish in the Field Guide: %s, %s lb",
+  "journal.handson_fishing.waters.caught": "Discovered %s of %s"
+}

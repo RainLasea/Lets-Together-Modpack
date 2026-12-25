@@ -1,0 +1,11 @@
+{
+  "oiiai.spin": {
+    "sounds": [
+      {
+        "name": "letstogether:oiiai/spin",
+        "stream": true,
+        "attenuation_distance": 24
+      }
+    ]
+  }
+}

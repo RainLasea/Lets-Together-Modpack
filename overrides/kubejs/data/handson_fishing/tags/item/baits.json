@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "pikafishing:angleworm",
+    "pikafishing:crude_bait",
+    "pikafishing:refined_bait",
+    "pikafishing:special_bait"
+  ]
+}

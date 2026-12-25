@@ -1,0 +1,1545 @@
+{
+  "global": {},
+  "biomes": {
+    "minecraft:badlands": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:bamboo_jungle": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:beach": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:birch_forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:cherry_grove": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:cold_ocean": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:dark_forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:deep_cold_ocean": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:deep_dark": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:deep_frozen_ocean": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:deep_lukewarm_ocean": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:deep_ocean": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:desert": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:dripstone_caves": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:eroded_badlands": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:flower_forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:frozen_ocean": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:frozen_peaks": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:frozen_river": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:grove": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:ice_spikes": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:jagged_peaks": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:jungle": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:lukewarm_ocean": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:lush_caves": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:mangrove_swamp": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:meadow": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:mushroom_fields": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:ocean": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:old_growth_birch_forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:old_growth_pine_taiga": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:old_growth_spruce_taiga": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:plains": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:river": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:savanna": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:savanna_plateau": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:snowy_beach": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:snowy_plains": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:snowy_slopes": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:snowy_taiga": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:sparse_jungle": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:stony_peaks": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:stony_shore": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:sunflower_plains": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:swamp": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:taiga": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:warm_ocean": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:windswept_forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:windswept_gravelly_hills": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:windswept_hills": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:windswept_savanna": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "minecraft:wooded_badlands": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:alchemist_ruins": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:autumnal_forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:bayou": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:blackwater_river": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:bog": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:boreal_forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:cave_depths": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:caves": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:dark_swamp": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:dark_taiga": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:desert_river": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:frozen_shore": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:frozen_woods": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:lavender_field": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:lush_river": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:maple_forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:maple_grove": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:mud_beach": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:old_growth_forest": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:old_growth_forest_clearing": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:old_growth_forest_edge": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:prairie": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "nomansland:tropical_beach": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    },
+    "quark:glimmering_weald": {
+      "day_sky": {
+        "texture": "customskyboxes:day_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      },
+      "night_sky": {
+        "texture": "customskyboxes:night_sky/letstogether_dither.png",
+        "args": {
+          "opacity": "1",
+          "fadein": "0",
+          "fadeout": "0",
+          "smooth_edges": "false"
+        }
+      }
+    }
+  }
+}

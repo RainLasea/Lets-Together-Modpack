@@ -1,0 +1,11 @@
+{
+  "sort_index": 2,
+  "icon": "fieldguide:textures/gui/icons/tropical_fish.png",
+  "unlock": { "triggers": ["obtain"] },
+  "contents": [
+    { "type": "entry", "id": "item:pikafishing/mussel" },
+    { "type": "entry", "id": "item:pikafishing/oyster" },
+    { "type": "entry", "id": "item:pikafishing/sea_anemone" },
+    { "type": "entry", "id": "item:pikafishing/blue_sea_anemone" }
+  ]
+}

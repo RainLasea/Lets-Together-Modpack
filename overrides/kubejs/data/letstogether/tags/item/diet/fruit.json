@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#c:foods/fruit",
+    "#c:foods/berry",
+    { "id": "caverns_and_chasms:bejeweled_apple", "required": false },
+    { "id": "quark:ancient_fruit", "required": false },
+    { "id": "primal:litchi", "required": false },
+    { "id": "primal:kiwano", "required": false },
+    { "id": "primal:starfruit", "required": false },
+    { "id": "primal:weird_apple", "required": false },
+    { "id": "nomansland:pine_nuts", "required": false },
+    { "id": "nomansland:walnuts", "required": false },
+    { "id": "nomansland:trail_mix", "required": false }
+  ]
+}

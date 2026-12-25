@@ -1,0 +1,14 @@
+{
+	"playCooldownFlash": true,
+	"showSpeedLines": true,
+	"speedLineOpacity": 60,
+	"speedLinePixelSize": 8,
+	"speedLineMinDistance": 4,
+	"speedLineMaxDistance": 8,
+	"hudArrowColor": 5540067,
+	"hudBackgroundOpacity": 75,
+	"showWhenFull": true,
+	"showHUDInCreative": false,
+	"showKeybinding": false,
+	"keybindingLabelPosition": "LEFT"
+}

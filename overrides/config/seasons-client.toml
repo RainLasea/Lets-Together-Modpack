@@ -1,0 +1,38 @@
+#Show seasonal growth or yield information on seeds.
+showCropTooltips = false
+
+[cameraFilter]
+	#Apply a subtle seasonal tint to the world behind the HUD.
+	enabled = true
+
+	[cameraFilter.spring]
+		#Tint color in #RRGGBB format.
+		color = "#FFFFFF"
+		#Opacity from 0 to 0.1. Use 0 to disable this season or 0.02 for a 2% tint.
+		# Default: 0.0
+		# Range: 0.0 ~ 0.1
+		strength = 0.0
+
+	[cameraFilter.summer]
+		#Tint color in #RRGGBB format.
+		color = "#FFDC50"
+		#Opacity from 0 to 0.1. Use 0 to disable this season or 0.02 for a 2% tint.
+		# Default: 0.02
+		# Range: 0.0 ~ 0.1
+		strength = 0.02
+
+	[cameraFilter.fall]
+		#Tint color in #RRGGBB format.
+		color = "#FF9040"
+		#Opacity from 0 to 0.1. Use 0 to disable this season or 0.02 for a 2% tint.
+		# Default: 0.02
+		# Range: 0.0 ~ 0.1
+		strength = 0.02
+
+	[cameraFilter.winter]
+		#Tint color in #RRGGBB format.
+		color = "#609FFF"
+		#Opacity from 0 to 0.1. Use 0 to disable this season or 0.02 for a 2% tint.
+		# Default: 0.02
+		# Range: 0.0 ~ 0.1
+		strength = 0.02

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:foods/safe_raw_fish",
+    { "id": "#pikafishing:fishes_small", "required": false },
+    { "id": "#pikafishing:fishes_medium", "required": false },
+    { "id": "#pikafishing:fishes_large", "required": false },
+    { "id": "nomansland:billhook_bass", "required": false }
+  ]
+}

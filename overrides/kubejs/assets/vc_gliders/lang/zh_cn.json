@@ -1,0 +1,13 @@
+{
+  "item.vc_gliders.copper_upgrade.description": "在铁砧中使用的升级套件，可使滑翔伞抵御雷击。",
+  "item.vc_gliders.nether_upgrade.description": "在铁砧中使用的升级套件，可使滑翔伞耐受下界环境。",
+  "item.vc_gliders.paraglider_diamond.description": "耐用的滑翔伞，可以减缓下落。热源方块还能让你向上攀升！",
+  "item.vc_gliders.paraglider_gold.description": "可以减缓下落的滑翔伞。热源方块还能让你向上攀升！",
+  "item.vc_gliders.paraglider_iron.description": "可以减缓下落的滑翔伞。热源方块还能让你向上攀升！",
+  "item.vc_gliders.paraglider_netherite.description": "可以减缓下落的滑翔伞。热源方块还能让你向上攀升！",
+  "item.vc_gliders.reinforced_paper.description": "木质滑翔伞的合成与修复材料。",
+  "item.vc_gliders.reinforced_paper_diamond.description": "用于合成钻石滑翔伞的材料。",
+  "item.vc_gliders.reinforced_paper_gold.description": "金质滑翔伞的合成与修复材料。",
+  "item.vc_gliders.reinforced_paper_iron.description": "铁质滑翔伞的合成与修复材料。",
+  "item.vc_gliders.reinforced_paper_netherite.description": "下界合金滑翔伞的合成与修复材料。"
+}

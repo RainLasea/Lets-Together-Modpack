@@ -1,0 +1,10 @@
+{
+  "block.primal.kiwano_bulk.description": "The kiwano is an exotic fruit that grows in bulks on the ground, similar to melons. It has three stages of growth: sapling, juvenile, and adult.",
+  "block.primal.litchi_tree.description": "Litchi trees are small exotic trees that produce litchis. They are grown from litchi seeds and have three stages of growth: sapling, juvenile, and adult.",
+  "block.primal.starfruit_tree.description": "Starfruit trees are small exotic trees that produce starfruit. They are grown from starfruit seeds and have three stages of growth: sapling, juvenile, and adult.",
+  "block.primal.thorny_acacia_sapling.description": "Thorny acacias are found in the savanna plateau. They are similar to acacias, but have thorns along their trunks. Their leaves have an orange hue.",
+  "item.primal.cold_conch_shell.description": "An unbound shell can be bound to your own pet by right-clicking it.",
+  "item.primal.temperate_conch_shell.description": "An unbound shell can be bound to your own pet by right-clicking it.",
+  "item.primal.warm_conch_shell.description": "An unbound shell can be bound to your own pet by right-clicking it.",
+  "item.primal.music_disc_oh_deer.description": "A music disc that plays Oh Deer by MistieJam."
+}

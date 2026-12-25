@@ -25,8 +25,8 @@
 	EFFECTS_BEHIND_TEXT = false
 	# Effects. Options: bubbles, cinder, crystals, echo, fireflies, galaxy, magic_orbs, speed_lines, nebula, spiral, white_dust,
 	# metal_shining, rim_light, ripples, sonar, stars, fireflies_2, steel_shining, floating_stars, prism, snowfall, opal, aurora,
-	# fluorite, astral, comets, storm, sunbeams, fireworks, eruption, searchlights, blasts, firebreath, shield, lasers, missiles, wisps.
-	# You can chain effects together, for example: 'white_dust, nebula'
+	# fluorite, astral, comets, storm, sunbeams, fireworks, eruption, searchlights, blasts, firebreath, shield, lasers, missiles, wisps,
+	# matrix, hearts. You can chain effects together, for example: 'white_dust, nebula'
 	# 
 	# Default:
 	EFFECTS = "none"
@@ -52,7 +52,7 @@
 	# name is moved from the body when already present.
 	# 
 	# Default: true
-	COMPACT_SHOW_MOD_NAME = true
+	COMPACT_SHOW_MOD_NAME = false
 	# Color of the mod name in Compact's footer, in ARGB format (#AARRGGBB). Defaults to dark gray.
 	# 
 	# Default: #FF555555
@@ -87,7 +87,7 @@
 	# 
 	# Default: 100
 	# Range: 20 ~ 100
-	MAX_TOOLTIP_WIDTH = 100
+	MAX_TOOLTIP_WIDTH = 30
 	# Horizontal padding for the main panel.
 	# 
 	# Default: 2
@@ -114,7 +114,7 @@
 	# Render a 3D preview of tiered items (swords, axes, etc.) on the left side of the tooltip.
 	# 
 	# Default: true
-	TIERED_ITEMS_RENDERER = true
+	TIERED_ITEMS_RENDERER = false
 	# Render a 3D preview of armor pieces on the left side of the tooltip.
 	# 
 	# Default: true
@@ -208,6 +208,16 @@
 	# 
 	# Default: true
 	SHOW_TOOLTIP_WITHOUT_STACK = true
+	# Render the frame overlay texture behind the tooltip text instead of on top of it. Custom frames can override it with
+	# frameBehindText.
+	# 
+	# Default: false
+	FRAME_BEHIND_TEXT = false
+	# Treat the items shown in FTB Quests tasks and rewards as regular items, so they get their custom frames, icon and the rest of the
+	# item styling. Off by default, as modpacks usually replace their descriptions.
+	# 
+	# Default: false
+	FTB_QUESTS_ITEM_TOOLTIPS = false
 
 # divider §§
 [divider]
@@ -267,11 +277,11 @@
 	# Title alignment. Options: left, middle, right.
 	# 
 	# Default: left
-	TITLE_X_ALIGNMENT = "left"
+	TITLE_X_ALIGNMENT = "middle"
 	# Rating alignment. Options: left, middle, right.
 	# 
 	# Default: left
-	RATING_X_ALIGNMENT = "left"
+	RATING_X_ALIGNMENT = "middle"
 	# Center the title and rating over the whole tooltip width instead of the space left next to the icon.
 	# 
 	# Default: false
@@ -316,7 +326,7 @@
 	# Disable the item icon.
 	# 
 	# Default: false
-	DISABLE_ICON = false
+	DISABLE_ICON = true
 	# Animation style for the icon appearance.
 	# 
 	# Default: skew

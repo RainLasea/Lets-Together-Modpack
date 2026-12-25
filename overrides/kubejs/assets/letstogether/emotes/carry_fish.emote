@@ -1,0 +1,140 @@
+# Lift, take the weight in both arms, march in 77-frame pairs and lower.
+use head
+use right_arm
+use left_arm
+
+animation sequence
+    section parallel
+        section sequence
+            move head_x 216.6667 0.1396263 ease in_out_sine
+            move head_x 433.3333 -0.122173 ease in_out_sine
+            move head_x 116.6667 -0.122173 ease in_out_sine
+        end
+        section sequence
+            move head_y 266.6667 0.0523599 ease in_out_sine
+            move head_y 400.0 0 ease in_out_sine
+            move head_y 100.0 0 ease in_out_sine
+        end
+        section sequence
+            move head_z 766.6667 0 ease in_out_sine
+        end
+        section sequence
+            move right_arm_x 166.6667 -0.1745329 ease in_out_sine
+            move right_arm_x 183.3333 -0.4712389 ease in_out_sine
+            move right_arm_x 216.6667 -0.8901179 ease in_out_sine
+            move right_arm_x 200.0 -0.7504916 ease in_out_sine
+        end
+        section sequence
+            move right_arm_y 166.6667 -0.0523599 ease in_out_sine
+            move right_arm_y 266.6666 -0.2094395 ease in_out_sine
+            move right_arm_y 283.3334 -0.1396263 ease in_out_sine
+            move right_arm_y 50.0 -0.1396263 ease in_out_sine
+        end
+        section sequence
+            move right_arm_z 183.3333 0.2094395 ease in_out_sine
+            move right_arm_z 316.6667 0.0698132 ease in_out_sine
+            move right_arm_z 266.6667 0.1047198 ease in_out_sine
+        end
+        section sequence
+            move left_arm_x 133.3333 0.0523599 ease in_out_sine
+            move left_arm_x 200.0 -0.3141593 ease in_out_sine
+            move left_arm_x 266.6667 -0.8028515 ease in_out_sine
+            move left_arm_x 166.6667 -0.6632251 ease in_out_sine
+        end
+        section sequence
+            move left_arm_y 200.0 0.0349066 ease in_out_sine
+            move left_arm_y 283.3333 0.2443461 ease in_out_sine
+            move left_arm_y 283.3334 0.1745329 ease in_out_sine
+        end
+        section sequence
+            move left_arm_z 200.0 -0.2792527 ease in_out_sine
+            move left_arm_z 333.3333 -0.0872665 ease in_out_sine
+            move left_arm_z 233.3334 -0.122173 ease in_out_sine
+        end
+    end
+    section parallel
+        section sequence
+            move head_x 1283.3333 -0.122173 ease in_out_sine
+        end
+        section sequence
+            move head_y 1283.3333 0 ease in_out_sine
+        end
+        section sequence
+            move head_z 1283.3333 0 ease in_out_sine
+        end
+        section sequence
+            move right_arm_x 283.3333 -0.8552113 ease in_out_sine
+            move right_arm_x 358.3334 -0.7330383 ease in_out_sine
+            move right_arm_x 291.6666 -0.837758 ease in_out_sine
+            move right_arm_x 350.0 -0.7504916 ease in_out_sine
+        end
+        section sequence
+            move right_arm_y 641.6667 -0.2094395 ease in_out_sine
+            move right_arm_y 641.6666 -0.1396263 ease in_out_sine
+        end
+        section sequence
+            move right_arm_z 641.6667 0.0523599 ease in_out_sine
+            move right_arm_z 641.6666 0.1047198 ease in_out_sine
+        end
+        section sequence
+            move left_arm_x 316.6667 -0.7504916 ease in_out_sine
+            move left_arm_x 325.0 -0.6806784 ease in_out_sine
+            move left_arm_x 325.0 -0.7853982 ease in_out_sine
+            move left_arm_x 316.6666 -0.6632251 ease in_out_sine
+        end
+        section sequence
+            move left_arm_y 641.6667 0.122173 ease in_out_sine
+            move left_arm_y 641.6666 0.1745329 ease in_out_sine
+        end
+        section sequence
+            move left_arm_z 641.6667 -0.0698132 ease in_out_sine
+            move left_arm_z 641.6666 -0.122173 ease in_out_sine
+        end
+        repeat 7 0
+    end
+    section parallel
+        section sequence
+            move head_x 350.0 -0.1570796 ease in_out_sine
+            move head_x 216.6667 -0.1396263 ease in_out_sine
+            move head_x 400.0 0 ease in_out_sine
+        end
+        section sequence
+            move head_y 966.6667 0 ease in_out_sine
+        end
+        section sequence
+            move head_z 966.6667 0 ease in_out_sine
+        end
+        section sequence
+            move right_arm_x 300.0 -0.9424778 ease in_out_sine
+            move right_arm_x 200.0 -0.8901179 ease in_out_sine
+            move right_arm_x 333.3333 -0.122173 ease in_out_sine
+            move right_arm_x 133.3334 0 ease in_out_sine
+        end
+        section sequence
+            move right_arm_y 333.3333 -0.2268928 ease in_out_sine
+            move right_arm_y 300.0 -0.1047198 ease in_out_sine
+            move right_arm_y 333.3334 0 ease in_out_sine
+        end
+        section sequence
+            move right_arm_z 300.0 0.0698132 ease in_out_sine
+            move right_arm_z 350.0 0.2268928 ease in_out_sine
+            move right_arm_z 316.6667 0 ease in_out_sine
+        end
+        section sequence
+            move left_arm_x 333.3333 -0.837758 ease in_out_sine
+            move left_arm_x 133.3334 -0.8028515 ease in_out_sine
+            move left_arm_x 300.0 -0.0698132 ease in_out_sine
+            move left_arm_x 200.0 0 ease in_out_sine
+        end
+        section sequence
+            move left_arm_y 316.6667 0.2268928 ease in_out_sine
+            move left_arm_y 383.3333 0.0698132 ease in_out_sine
+            move left_arm_y 266.6667 0 ease in_out_sine
+        end
+        section sequence
+            move left_arm_z 316.6667 -0.0698132 ease in_out_sine
+            move left_arm_z 333.3333 -0.2617994 ease in_out_sine
+            move left_arm_z 316.6667 0 ease in_out_sine
+        end
+    end
+end

@@ -1,7 +1,7 @@
 {
   "configVersion": 2,
   "enabledByDefault": true,
-  "xOffset": 25,
+  "xOffset": 15,
   "sneakXOffset": 30,
   "sitXOffset": 20,
   "renderStuckFeatures": true,
@@ -22,7 +22,6 @@
     "exposure:camera"
   ],
   "hiddenLayers": [],
-  "hideLeftArmArmor": true,
-  "hideRightArmArmor": true,
-  "lockBodyToCamera": true
+  "hideLeftArmArmor": false,
+  "hideRightArmArmor": false
 }

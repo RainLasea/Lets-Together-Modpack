@@ -1,0 +1,478 @@
+[
+  {
+    "id": "axe.strip_log",
+    "trigger": "action:strip_log",
+    "appliesTo": "#minecraft:axes",
+    "description": "knowledge.axe.strip_log",
+    "advancement": "letstogether:discoverable_actions/iron_axe_strip_log",
+    "criterion": "strip_log"
+  },
+  {
+    "id": "axe.scrape_copper",
+    "trigger": "action:scrape_copper",
+    "appliesTo": "#minecraft:axes",
+    "description": "knowledge.axe.scrape_copper"
+  },
+  {
+    "id": "axe.remove_wax",
+    "trigger": "action:remove_wax",
+    "appliesTo": "#minecraft:axes",
+    "description": "knowledge.axe.remove_wax"
+  },
+  {
+    "id": "shovel.make_path",
+    "trigger": "action:make_path",
+    "appliesTo": "#minecraft:shovels",
+    "description": "knowledge.shovel.make_path"
+  },
+  {
+    "id": "hoe.till_soil",
+    "trigger": "action:till_soil",
+    "appliesTo": "#minecraft:hoes",
+    "description": "knowledge.hoe.till_soil"
+  },
+  {
+    "id": "glow_ink_sac.light_sign",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"minecraft:glow_ink_sac"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"#minecraft:all_signs"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "minecraft:glow_ink_sac",
+    "description": "knowledge.glow_ink_sac.light_sign"
+  },
+  {
+    "id": "honeycomb.seal_sign",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"minecraft:honeycomb"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"#minecraft:all_signs"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "minecraft:honeycomb",
+    "description": "knowledge.honeycomb.seal_sign"
+  },
+  {
+    "id": "bone_meal.spread_moss",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"minecraft:bone_meal"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"minecraft:moss_block"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "minecraft:bone_meal",
+    "description": "knowledge.bone_meal.spread_moss"
+  },
+  {
+    "id": "glowstone.charge_anchor",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"minecraft:glowstone"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"minecraft:respawn_anchor"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "minecraft:glowstone",
+    "description": "knowledge.glowstone.charge_anchor"
+  },
+  {
+    "id": "bucket.catch_fish",
+    "trigger": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:cod_bucket",
+            "minecraft:salmon_bucket",
+            "minecraft:tropical_fish_bucket",
+            "minecraft:pufferfish_bucket"
+          ]
+        }
+      }
+    },
+    "appliesTo": "minecraft:bucket",
+    "description": "knowledge.bucket.catch_fish"
+  },
+  {
+    "id": "glass_bottle.collect_honey",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"minecraft:glass_bottle"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"#minecraft:beehives"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "minecraft:glass_bottle",
+    "description": "knowledge.glass_bottle.collect_honey"
+  },
+  {
+    "id": "shears.carve_pumpkin",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"minecraft:shears"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"minecraft:carved_pumpkin"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "minecraft:shears",
+    "description": "knowledge.shears.carve_pumpkin"
+  },
+  {
+    "id": "water_bucket.fill_cauldron",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"minecraft:water_bucket"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"minecraft:water_cauldron"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "minecraft:water_bucket",
+    "description": "knowledge.water_bucket.fill_cauldron"
+  },
+  {
+    "id": "campfire.raise_smoke",
+    "trigger": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:campfire",
+            "properties": { "lit": "true", "signal_fire": "true" }
+          }
+        ]
+      }
+    },
+    "appliesTo": "minecraft:campfire",
+    "description": "knowledge.campfire.raise_smoke"
+  },
+  {
+    "id": "honey_block.slide",
+    "trigger": {
+      "trigger": "minecraft:slide_down_block",
+      "conditions": {
+        "block": "minecraft:honey_block"
+      }
+    },
+    "appliesTo": "minecraft:honey_block",
+    "description": "knowledge.honey_block.slide"
+  },
+  {
+    "id": "trident.throw",
+    "trigger": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": {
+          "type": {
+            "direct_entity": { "type": "minecraft:trident" },
+            "tags": [
+              { "id": "minecraft:is_projectile", "expected": true }
+            ]
+          }
+        }
+      }
+    },
+    "appliesTo": "minecraft:trident",
+    "description": "knowledge.trident.throw"
+  },
+  {
+    "id": "crossbow.load_shot",
+    "trigger": {
+      "trigger": "minecraft:shot_crossbow",
+      "conditions": {
+        "item": { "items": "minecraft:crossbow" }
+      }
+    },
+    "appliesTo": "minecraft:crossbow",
+    "description": "knowledge.crossbow.load_shot"
+  },
+  {
+    "id": "rabbit_foot.brew_leaping",
+    "trigger": {
+      "trigger": "minecraft:brewed_potion",
+      "conditions": {
+        "potion": "minecraft:leaping"
+      }
+    },
+    "appliesTo": "minecraft:rabbit_foot",
+    "description": "knowledge.rabbit_foot.brew_leaping"
+  },
+  {
+    "id": "ender_pearl.craft_eye",
+    "trigger": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:ender_eye"
+      }
+    },
+    "appliesTo": "minecraft:ender_pearl",
+    "description": "knowledge.ender_pearl.craft_eye"
+  },
+  {
+    "id": "warped_fungus_on_a_stick.boost",
+    "trigger": {
+      "trigger": "minecraft:item_durability_changed",
+      "conditions": {
+        "item": { "items": "minecraft:warped_fungus_on_a_stick" },
+        "delta": { "max": -1 }
+      }
+    },
+    "appliesTo": "minecraft:warped_fungus_on_a_stick",
+    "description": "knowledge.warped_fungus_on_a_stick.boost"
+  },
+  {
+    "id": "milk_bucket.clear_effects",
+    "trigger": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": { "items": "minecraft:milk_bucket" }
+      }
+    },
+    "appliesTo": "minecraft:milk_bucket",
+    "description": "knowledge.milk_bucket.clear_effects"
+  },
+  {
+    "id": "golden_apple.cure_villager",
+    "trigger": {
+      "trigger": "minecraft:cured_zombie_villager"
+    },
+    "appliesTo": "minecraft:golden_apple",
+    "description": "knowledge.golden_apple.cure_villager"
+  },
+  {
+    "id": "bone.tame_wolf",
+    "trigger": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": { "type": "minecraft:wolf" }
+      }
+    },
+    "appliesTo": "minecraft:bone",
+    "description": "knowledge.bone.tame_wolf"
+  },
+  {
+    "id": "compass.bind_lodestone",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"minecraft:compass"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"minecraft:lodestone"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "minecraft:compass",
+    "description": "knowledge.compass.bind_lodestone"
+  },
+  {
+    "id": "spyglass.zoom",
+    "trigger": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": { "items": "minecraft:spyglass" }
+      }
+    },
+    "appliesTo": "minecraft:spyglass",
+    "description": "knowledge.spyglass.zoom"
+  },
+  {
+    "id": "farmersdelight.cooking_pot.heat",
+    "trigger": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:block_state_property", "block": "farmersdelight:cooking_pot" },
+          {
+            "condition": "minecraft:location_check",
+            "offsetY": -1,
+            "predicate": { "block": {"blocks":"#minecraft:campfires","state":{"lit":"true"}} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "farmersdelight:cooking_pot",
+    "description": "knowledge.farmersdelight.cooking_pot.heat"
+  },
+  {
+    "id": "farmersdelight.skillet.portable_cooking",
+    "trigger": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": { "items": "farmersdelight:skillet" }
+      }
+    },
+    "appliesTo": "farmersdelight:skillet",
+    "description": "knowledge.farmersdelight.skillet.portable_cooking"
+  },
+  {
+    "id": "farmersdelight.rice.plant",
+    "trigger": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:block_state_property", "block": "farmersdelight:rice" }
+        ]
+      }
+    },
+    "appliesTo": "farmersdelight:rice",
+    "description": "knowledge.farmersdelight.rice.plant"
+  },
+  {
+    "id": "farmersdelight.hot_cocoa.clear_debuff",
+    "trigger": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": { "items": "farmersdelight:hot_cocoa" }
+      }
+    },
+    "appliesTo": "farmersdelight:hot_cocoa",
+    "description": "knowledge.farmersdelight.hot_cocoa.clear_debuff"
+  },
+  {
+    "id": "caverns_and_chasms.tinplate.wax_copper",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": { "items": "caverns_and_chasms:tinplate" }
+          },
+          {
+            "condition": "minecraft:any_of",
+            "terms": [
+              {
+                "condition": "minecraft:location_check",
+                "predicate": { "block": {"blocks":"#c:waxable_copper_blocks"} }
+              },
+              {
+                "condition": "minecraft:location_check",
+                "predicate": { "block": {"blocks":"#c:waxed_copper_blocks"} }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "appliesTo": "caverns_and_chasms:tinplate",
+    "description": "knowledge.caverns_and_chasms.tinplate.wax_copper"
+  },
+  {
+    "id": "netherexp.spark_of_treachery.unlock_chest",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": { "items": "netherexp:spark_of_treachery" }
+          },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"netherexp:brazier_chest"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "netherexp:spark_of_treachery",
+    "description": "knowledge.netherexp.spark_of_treachery.unlock_chest"
+  },
+  {
+    "id": "netherexp.cierge_of_treachery.start_trial",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"minecraft:flint_and_steel"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"netherexp:cierge_of_treachery"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "netherexp:cierge_of_treachery",
+    "description": "knowledge.netherexp.cierge_of_treachery.start_trial"
+  },
+  {
+    "id": "create.wrench.rotate_gearbox",
+    "trigger": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          { "condition": "minecraft:match_tool", "predicate": {"items":"create:wrench"} },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "block": {"blocks":"create:gearbox"} }
+          }
+        ]
+      }
+    },
+    "appliesTo": "create:wrench",
+    "description": "knowledge.create.wrench.rotate_gearbox"
+  },
+  {
+    "id": "quark.rune_template.white_glint",
+    "trigger": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "quark:tools/smithing/rune_smithing_white"
+      }
+    },
+    "appliesTo": "quark:smithing_template_rune",
+    "description": "knowledge.quark.rune_template.white_glint"
+  },
+  {
+    "id": "nomansland.maple_syrup_bottle.clear_effects",
+    "trigger": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": { "items": "nomansland:maple_syrup_bottle" }
+      }
+    },
+    "appliesTo": "nomansland:maple_syrup_bottle",
+    "description": "knowledge.nomansland.maple_syrup_bottle.clear_effects"
+  }
+]

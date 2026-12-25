@@ -1,8 +1,9 @@
 {
   "renderArmorArmsFP": false,
   "interactiveStuffCompat": true,
+  "spatialGuiCompat": true,
   "bettercombatCompat": true,
-  "swordBlockingCompat": false,
+  "swordBlockingCompat": true,
   "animationSpeed": 5.5,
   "enableMod": true,
   "enableTuning": false,
@@ -19,6 +20,7 @@
   "enableClimbAnimation": true,
   "enableSwimAnimation": true,
   "enableElytraFlightAnimation": true,
+  "enableCameraAnimations": true,
   "disableNewKeyframeMoves": true,
   "enableCustomWalk": true,
   "enableSprintArmSwing": true,
@@ -95,7 +97,10 @@
     "irons_artifice:six_shooter": true,
     "exposure:camera": true
   },
-  "animationPackSelections": {},
+  "animationPackSelections": {
+    "kind:fishing_rod": "pack:file/hud/hyperpunchy-v2.5+.zip"
+  },
   "animationPackTypeSelections": {},
-  "mixSpecificForceOverride": {}
+  "mixSpecificForceOverride": {},
+  "compatDefaults": true
 }

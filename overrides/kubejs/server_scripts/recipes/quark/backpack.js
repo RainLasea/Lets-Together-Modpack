@@ -1,17 +1,9 @@
 ServerEvents.recipes(event => {
-  event.remove({ id: 'quark:oddities/crafting/backpack' })
-
-  event.shaped(
-    Item.of('quark:backpack', 1),
-    [
-      'LLL',
-      'LCL',
-      'LIL'
-    ],
-    {
-      L: 'minecraft:leather',
-      I: 'minecraft:iron_ingot',
-      C: '#c:chests/wooden'
-    }
-  ).id('quark:oddities/crafting/backpack')
+  let recipeId = 'quark:oddities/crafting/backpack'
+  event.remove({ id: recipeId })
+  event.shaped('quark:backpack', ['LLL', 'LCL', 'LIL'], {
+    L: 'minecraft:leather',
+    C: '#c:chests/wooden',
+    I: 'minecraft:iron_ingot'
+  }).id(recipeId)
 })
