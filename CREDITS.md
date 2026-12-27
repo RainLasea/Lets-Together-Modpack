@@ -82,6 +82,7 @@ Thanks to the creators of the mods and resources included in this modpack.
 | [Iron's Lib](https://modrinth.com/mod/irons-lib) | iron431 | Modrinth | LicenseRef-All-Rights-Reserved |
 | [Item Descriptions](https://modrinth.com/mod/item-descriptions) | Cassian | Modrinth | MIT |
 | [Jade 🔍](https://modrinth.com/mod/jade) | Snownee | Modrinth | CC-BY-NC-SA-4.0 |
+| [Jade Sable Compat](https://modrinth.com/mod/jade-sable-compat) | Maks-gaming | Modrinth | MIT |
 | [Jaden's Nether Expansion](https://modrinth.com/mod/jadens-nether-expansion) | ThatJadenXgamer | Modrinth | CC-BY-NC-ND-4.0 |
 | [Just Enough Items (JEI)](https://modrinth.com/mod/jei) | mezz | Modrinth | MIT |
 | [Kambrik](https://modrinth.com/mod/kambrik) | ejektaflex | Modrinth | MPL-2.0 |
@@ -137,6 +138,7 @@ Thanks to the creators of the mods and resources included in this modpack.
 | [Seamless Sleep](https://modrinth.com/mod/seamless-sleep) | AquaLoco | Modrinth | LicenseRef-All-Rights-Reserved |
 | [Shiny Hearts](https://modrinth.com/resourcepack/shiny-hearts) | _ray_s | Modrinth | CC-BY-4.0 |
 | [Shoulder Surfing Reloaded](https://modrinth.com/mod/shoulder-surfing-reloaded) | Exopandora | Modrinth | MIT |
+| [Smooth Swapping](https://modrinth.com/mod/smooth-swapping) | Schauweg, Riflusso | Modrinth | LGPL-3.0-only |
 | [Sodium](https://modrinth.com/mod/sodium) | IMS, douira, jellysquid3 | Modrinth | LicenseRef-Polyform-Shield-1.0.0 |
 | [spark](https://modrinth.com/mod/spark) | lucko | Modrinth | GPL-3.0-only |
 | [Spider Overhaul](https://modrinth.com/mod/spider-overhaul) | Chybx, davka | Modrinth | LicenseRef-All-Rights-Reserved |

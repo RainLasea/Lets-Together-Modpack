@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "autoPickupStack": true,
+  "expandKey": "key.keyboard.left.alt",
+  "expandBehavior": "HOLD",
+  "transferPriority": "PRIMARY_FIRST",
+  "deathDrop": "KEEP_ALL",
+  "creativeAutoStack": false,
+  "splitKey": "key.keyboard.left.ctrl",
+  "configKey": "key.keyboard.p",
+  "allowWeaponDifferentMaterial": false,
+  "allowArmorDifferentMaterial": false,
+  "trashEnabled": true,
+  "trashRetentionSeconds": 30,
+  "blacklistedItems": []
+}

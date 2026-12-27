@@ -1,6 +1,11 @@
 /vibe/
 /tools/
 
+# Only Hotai runtime patches belong in the modpack.
+/overrides/hotai/**
+!/overrides/hotai/**/
+!/overrides/hotai/**/*.badiff
+
 # BEGIN Lets Together Dev
 /logs/
 __pycache__/

@@ -537,6 +537,7 @@
     let guide = { fishId }
 
     if (Platform.isLoaded('handson_fishing')) {
+      let AnglerJournal = Java.loadClass('com.pockyl.handson_fishing.client.journal.AnglerJournal')
       let Category = Java.loadClass('com.evandev.fieldguide.api.Category')
       let GuideManager = Java.loadClass('com.evandev.fieldguide.client.ClientFieldGuideManager')
       let InitPost = Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Init$Post')
@@ -545,7 +546,7 @@
       let MethodUtils = Java.loadClass('org.apache.commons.lang3.reflect.MethodUtils')
       let fish = new Category(ID.mc(fishId))
       fish.setIcon(ID.mc('fieldguide:textures/gui/icons/tropical_fish.png'))
-      guide.createJournal = () => letstogetherFishJournal()
+      guide.createJournal = () => new AnglerJournal()
       ClientEvents.loggedOut(() => { guide.lastFishKey = null })
 
       // 使用服务端同步的鱼类分类；旧数据包没有此分类或图鉴过滤空分类时才补标签。
