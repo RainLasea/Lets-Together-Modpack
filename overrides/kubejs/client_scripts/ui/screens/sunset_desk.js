@@ -8,6 +8,12 @@
   const Widget = Java.loadClass('net.minecraft.client.gui.components.AbstractWidget')
   const GLFW = Java.loadClass('org.lwjgl.glfw.GLFW')
   const Vector = Java.loadClass('org.joml.Vector3f')
+  const Vec3d = Java.loadClass('org.joml.Vector3d')
+  const SablePose = Java.loadClass('dev.ryanhcode.sable.companion.math.Pose3d')
+  const SableBox = Java.loadClass('dev.ryanhcode.sable.api.physics.object.box.BoxPhysicsObject')
+  const SableForces = Java.loadClass('dev.ryanhcode.sable.api.physics.force.ForceTotal')
+  const SableOBB = Java.loadClass('dev.ryanhcode.sable.api.math.OrientedBoundingBox3d')
+  const SableScratch = Java.loadClass('dev.ryanhcode.sable.api.math.LevelReusedVectors')
   const Tick = Java.loadClass('net.neoforged.neoforge.client.event.ClientTickEvent$Post')
   const TitleScreen = Java.loadClass('net.minecraft.client.gui.screens.TitleScreen')
   const Minecraft = Java.loadClass('net.minecraft.client.Minecraft')
@@ -101,7 +107,7 @@
       // Use the same skin and default-model selection as a remote player.
       let info = new PlayerInfo(profile, false)
       info.getSkin()
-      return {info: info}
+      return {info:info,look:vec(0,1.5,11),attention:0}
     } catch (error) {
       console.warn('Sunset desk companion: ' + error)
       return null
@@ -118,10 +124,94 @@
     return Registries.BLOCK['get(net.minecraft.resources.ResourceLocation)'](ID.mc(name)).defaultBlockState()
   }
 
-  // 坐标和半尺寸以人物皮肤的一个像素为单位。物件以碰撞盒中心为原点。
-  function prop(x,z,rx,ry,rz,yaw,size) {
-    return {x:x,y:ry+.02,z:z,rx:rx,ry:ry,rz:rz,yaw:yaw,size:size,
-      vx:0,vy:0,vz:0,weight:1}
+  // 主菜单没有 ServerLevel。用 Sable 的 BoxPhysicsObject、OBB 和点冲量，
+  // 在渲染线程以固定步长推进独立的桌面场景，不创建或借用存档的物理世界。
+  function vec(x,y,z) { return {x:x,y:y,z:z} }
+  function minus(a,b) { return vec(a.x-b.x,a.y-b.y,a.z-b.z) }
+  function plus(a,b) { return vec(a.x+b.x,a.y+b.y,a.z+b.z) }
+  function times(a,k) { return vec(a.x*k,a.y*k,a.z*k) }
+  function addTo(a,b,k) { a.x+=b.x*k; a.y+=b.y*k; a.z+=b.z*k }
+  function dot(a,b) { return a.x*b.x+a.y*b.y+a.z*b.z }
+  function cross(a,b) { return vec(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x) }
+  function limit(a,max) {
+    const n = dot(a,a)
+    if (n > max*max) {
+      let f = max/Math.sqrt(n)
+      a.x*=f; a.y*=f; a.z*=f
+    }
+  }
+  function values(v) { return vec(v['get(int)'](0),v['get(int)'](1),v['get(int)'](2)) }
+  function assign(v,a) { return v['set(double,double,double)'](a.x,a.y,a.z) }
+  function localVector(p,v) { return vec(dot(p.i,v),dot(p.j,v),dot(p.k,v)) }
+  function worldVector(p,v) {
+    const r = times(p.i,v.x)
+    addTo(r,p.j,v.y)
+    addTo(r,p.k,v.z)
+    return r
+  }
+  function updateAxes(p) {
+    p.i = values(p.rot['transformPositiveX(org.joml.Vector3d)'](p.tmp))
+    p.j = values(p.rot['transformPositiveY(org.joml.Vector3d)'](p.tmp))
+    p.k = values(p.rot['transformPositiveZ(org.joml.Vector3d)'](p.tmp))
+    p.ex = p.rx*Math.abs(p.i.x)+p.ry*Math.abs(p.j.x)+p.rz*Math.abs(p.k.x)
+    p.ey = p.rx*Math.abs(p.i.y)+p.ry*Math.abs(p.j.y)+p.rz*Math.abs(p.k.y)
+    p.ez = p.rx*Math.abs(p.i.z)+p.ry*Math.abs(p.j.z)+p.rz*Math.abs(p.k.z)
+    p.obb.setOrientation(p.rot)
+    if (p.handle) {
+      let handle = p.handle
+      handle.offset = worldVector(p,handle.center)
+      handle.i = p.i
+      handle.j = p.j
+      handle.k = p.k
+      handle.obb.setOrientation(p.rot)
+      for (let axis of axes) {
+        handle['e'+axis] = Math.abs(p.i[axis])*handle.rx+Math.abs(p.j[axis])*handle.ry+Math.abs(p.k[axis])*handle.rz
+      }
+    }
+  }
+
+  function handleAt(p) {
+    const handle = p.handle
+    handle.x = p.x+handle.offset.x
+    handle.y = p.y+handle.offset.y
+    handle.z = p.z+handle.offset.z
+    return handle
+  }
+  function prop(scratch,x,z,rx,ry,rz,yaw,size,mass) {
+    const body = new SableBox(new SablePose(),new Vec3d(rx,ry,rz),mass || 1)
+    const pose = body.getPose()
+    const inv = mass ? 1/body.getMass() : 0
+    const p = {x:x,y:ry+.02,z:z,rx:rx,ry:ry,rz:rz,size:size,
+      position:pose.position(),rot:pose.orientation().rotationY(yaw),inv:inv,
+      obb:new SableOBB(scratch),massData:body.getMassTracker(),forces:new SableForces(),
+      tmp:new Vec3d(),point:new Vec3d(),v:vec(0,0,0),w:vec(0,0,0),
+      // 长方体三个主轴的逆转动惯量，用实际半尺寸处理细长的笔和扁平的相机。
+      inertia:vec(3*inv/(ry*ry+rz*rz),3*inv/(rx*rx+rz*rz),3*inv/(rx*rx+ry*ry))}
+    p.obb.setDimensions(new Vec3d(2*rx,2*ry,2*rz))
+    updateAxes(p)
+    return p
+  }
+
+  // 接触点沿 n 的有效逆质量，同时考虑质心平移和杠杆引起的转动。
+  function mobility(p,r,n) {
+    if (!p || !p.inv) return 0
+    const t = localVector(p,cross(r,n))
+    return p.inv+t.x*t.x*p.inertia.x+t.y*t.y*p.inertia.y+t.z*t.z*p.inertia.z
+  }
+
+  // r 和 J 都以世界轴表达，先转换到 Sable 的刚体局部坐标再施加。
+  function impulse(p,r,j) {
+    if (!p.inv) return
+    const forces = p.forces
+    forces.reset()
+    forces['applyImpulseAtPoint(dev.ryanhcode.sable.api.physics.mass.MassData,org.joml.Vector3dc,org.joml.Vector3dc)'](
+      p.massData,assign(p.point,localVector(p,r)),assign(p.tmp,localVector(p,j)))
+    addTo(p.v,worldVector(p,values(forces.getLocalForce())),p.inv)
+    const spin = values(forces.getLocalTorque())
+    spin.x *= p.inertia.x
+    spin.y *= p.inertia.y
+    spin.z *= p.inertia.z
+    addTo(p.w,worldVector(p,spin),1)
   }
 
   function clamp(x,lo,hi) { return Math.max(lo,Math.min(hi,x)) }
@@ -152,9 +242,13 @@
   }
 
   function hitDistance(eye,ray,p) {
+    if (p.obb) {
+      eye = localVector(p,minus(eye,p))
+      ray = localVector(p,ray)
+    }
     let near = 0, far = 120
     for (let axis of axes) {
-      let delta = p[axis]-eye[axis], radius = p['r'+axis]
+      let delta = (p.obb ? 0 : p[axis])-eye[axis], radius = p['r'+axis]
       if (Math.abs(ray[axis]) < .00001) {
         if (Math.abs(delta) > radius) return Infinity
         continue
@@ -179,6 +273,7 @@
     let nearest = hitDistance(s.eye,ray,s.album), picked = null
     for (let p of s.props) {
       let distance = p === s.pen ? penDistance(s,ray) : hitDistance(s.eye,ray,p)
+      if (p.handle) distance = Math.min(distance,hitDistance(s.eye,ray,handleAt(p)))
       if (distance < nearest) {
         picked = p
         nearest = distance
@@ -186,16 +281,20 @@
     }
     if (!picked) return
     if (picked === s.pen) s.returning = null
-    s.drag = {p:picked,x:x,y:y,z:picked.z,dx:picked.x-s.eye.x-nearest*ray.x,
-      dy:picked.y-s.eye.y-nearest*ray.y,dz:picked.z-s.eye.z-nearest*ray.z}
+    const hit = times(ray,nearest)
+    addTo(hit,s.eye,1)
+    s.drag = {p:picked,x:x,y:y,z:hit.z,anchor:localVector(picked,minus(hit,picked))}
+    if (picked === s.pen && intersectsBox(picked,s.parts.rightArm)) s.drag.grip = s.parts.rightArm
+    s.quiet = 0
     event.setCanceled(true)
   })
 
   function drop(s) {
     const p = s.drag.p
     if (p === s.pen) {
-      s.returning = {x:p.x,y:p.y,z:p.z,start:s.last}
-      p.vx = p.vy = p.vz = 0
+      s.returning = {x:p.x,y:p.y,z:p.z,start:s.last,rot:new Quat()['set(org.joml.Quaterniondc)'](p.rot)}
+      p.v = vec(0,0,0)
+      p.w = vec(0,0,0)
     }
     s.drag = null
   }
@@ -212,7 +311,7 @@
   NativeEvents.onEvent(Scroll,event => {
     if (!captured(event)) return
     const d = scene.drag
-    d.z = clamp(d.z-event.getScrollDeltaY()*1.15,3+d.p.rz,16-d.p.rz)
+    d.z = clamp(d.z-event.getScrollDeltaY()*1.15,3,16)
     event.setCanceled(true)
   })
   NativeEvents.onEvent(Release,event => {
@@ -221,77 +320,212 @@
     event.setCanceled(true)
   })
 
-  // 取最浅的穿入轴分离，冲量只作用于还在相向运动的一对物件。
-  function collide(a,b) {
-    const dx = a.rx+b.rx-Math.abs(a.x-b.x)
-    const dy = a.ry+b.ry-Math.abs(a.y-b.y)
-    const dz = a.rz+b.rz-Math.abs(a.z-b.z)
-    if (dx <= 0 || dy <= 0 || dz <= 0) return
-    const depth = Math.min(dx,dy,dz)
-    const axis = depth === dy ? 'y' : depth === dx ? 'x' : 'z'
-    const sign = a[axis] < b[axis] ? -1 : 1
-    const v = 'v'+axis, total = a.weight+b.weight
-    const speed = (b[v]-a[v])*sign
-    const impulse = Math.max(0,speed)*(speed > 4 ? 1.24 : 1)
-    a[axis] += sign*depth*a.weight/total
-    b[axis] -= sign*depth*b.weight/total
-    a[v] += sign*impulse*a.weight/total
-    b[v] -= sign*impulse*b.weight/total
-    if (axis === 'y' && b.weight === 0) {
-      a.vx *= .90
-      a.vz *= .90
+  function velocity(p,r) {
+    const result = cross(p.w,r)
+    addTo(result,p.v,1)
+    return result
+  }
+
+  // 在抓住的表面点上连接阻尼弹簧。抓偏时重力会把质心摆到支点下方。
+  function pull(d,h) {
+    const p = d.p, arm = worldVector(p,d.anchor)
+    const error = minus(minus(d.target,p),arm)
+    const change = minus(times(error,24),velocity(p,arm))
+    limit(change,54)
+    const speed = Math.sqrt(dot(change,change))
+    if (speed < .00001) return
+    const axis = times(change,1/speed)
+    impulse(p,arm,times(change,28*h/mobility(p,arm,axis)))
+  }
+
+  // 面接触取该面的中心，棱和角先着地时保留力臂。
+  function support(p,n) {
+    const u = localVector(p,n)
+    // 平面已贴合时把压力合力落在质心投影处，避免小舍入误差反复掀起棱角。
+    if (Math.abs(u.x)>.9999) return times(n,p.rx)
+    if (Math.abs(u.y)>.9999) return times(n,p.ry)
+    if (Math.abs(u.z)>.9999) return times(n,p.rz)
+    return worldVector(p,vec(Math.abs(u.x)<.016 ? 0 : Math.sign(u.x)*p.rx,
+      Math.abs(u.y)<.016 ? 0 : Math.sign(u.y)*p.ry,
+      Math.abs(u.z)<.016 ? 0 : Math.sign(u.z)*p.rz))
+  }
+
+  // 人物由动画驱动。取接触点上一帧的世界坐标，计入手臂转动产生的速度。
+  function surfaceVelocity(b,r) {
+    if (b.inv) return velocity(b,r)
+    if (!b.previous || !b.rate) return vec(0,0,0)
+    const past = plus(b.previous,worldVector(b.previous,localVector(b,r)))
+    const speed = times(minus(plus(b,r),past),b.rate)
+    limit(speed,28)
+    return speed
+  }
+
+  function contact(a,b,ra,rb,n) {
+    const v = velocity(a,ra)
+    if (b) addTo(v,surfaceVelocity(b,rb),-1)
+    const speed = dot(v,n)
+    if (speed >= 0) return
+    const normal = -speed*(speed < -4 ? 1.24 : 1)/(mobility(a,ra,n)+mobility(b,rb,n))
+    impulse(a,ra,times(n,normal))
+    if (b && b.inv) impulse(b,rb,times(n,-normal))
+    // 撞击本身也会引起旋转，计算摩擦前重新读取接触点的切向速度。
+    const slide = velocity(a,ra)
+    if (b) addTo(slide,surfaceVelocity(b,rb),-1)
+    addTo(slide,n,-dot(slide,n))
+    const slip = Math.sqrt(dot(slide,slide))
+    if (slip > .00001) {
+      let tangent = times(slide,1/slip)
+      let friction = slip/(mobility(a,ra,tangent)+mobility(b,rb,tangent))
+      let j = times(tangent,-Math.min(normal*.51,friction))
+      impulse(a,ra,j)
+      if (b && b.inv) impulse(b,rb,times(j,-1))
     }
   }
 
-  function bounds(p,axis,lo,hi) {
-    const v = 'v'+axis
-    if (p[axis] < lo || p[axis] > hi) {
-      if ((p[axis] < lo) === (p[v] < 0)) p[v] *= Math.abs(p[v]) > 4 ? -.26 : 0
-      p[axis] = clamp(p[axis],lo,hi)
+  function overlaps(a,b) {
+    return Math.abs(a.x-b.x)<a.ex+b.ex && Math.abs(a.y-b.y)<a.ey+b.ey && Math.abs(a.z-b.z)<a.ez+b.ez
+  }
+
+  function separation(a,b) {
+    a.obb.setPosition(assign(a.position,a))
+    b.obb.setPosition(assign(b.position,b))
+    return values(SableOBB['sat(dev.ryanhcode.sable.api.math.OrientedBoundingBox3d,dev.ryanhcode.sable.api.math.OrientedBoundingBox3d,org.joml.Vector3d)'](a.obb,b.obb,a.tmp))
+  }
+
+  function intersectsBox(p,space) {
+    if (!overlaps(p,space)) return false
+    const overlap = separation(p,space)
+    return dot(overlap,overlap) > .000001
+  }
+
+  function collide(a,b) {
+    contactBoxes(a,b,a,b)
+    if (a.handle) contactBoxes(handleAt(a),b,a,b)
+    if (b.handle) contactBoxes(a,handleAt(b),a,b)
+  }
+
+  // 杯身和杯把共用同一质心，碰到任一部分都只改变同一刚体的动量。
+  function contactBoxes(a,b,bodyA,bodyB) {
+    if (!overlaps(a,b)) return
+    const push = separation(a,b)
+    const depth = Math.sqrt(dot(push,push))
+    if (!(depth > .000001)) return
+    if (bodyB.bone) bodyA.onActor = true
+    const n = times(push,1/depth)
+    const total = bodyA.inv+bodyB.inv
+    const ra = support(a,times(n,-1))
+    const rb = support(b,n)
+    // 角撞平面时用角的位置；两个面相遇时取接触区域中点。
+    const an = localVector(a,n), bn = localVector(b,n)
+    const faceA = Math.max(Math.abs(an.x),Math.abs(an.y),Math.abs(an.z)) > .9998
+    const faceB = Math.max(Math.abs(bn.x),Math.abs(bn.y),Math.abs(bn.z)) > .9998
+    const point = plus(a,ra)
+    const other = plus(b,rb)
+    if (bodyB.inv || !faceB) addTo(point,minus(other,point),faceA === faceB ? .5 : faceA ? 1 : 0)
+    contact(bodyA,bodyB,minus(point,bodyA),minus(point,bodyB),n)
+    addTo(bodyA,push,bodyA.inv/total)
+    if (bodyB.inv) addTo(bodyB,push,-bodyB.inv/total)
+  }
+
+  // 桌面和可互动区域边缘是固定平面，使用旋转后的投影半径。
+  const walls = [
+    [vec(1,0,0),'ex',-14],[vec(-1,0,0),'ex',-14],
+    [vec(0,0,1),'ez',3],[vec(0,0,-1),'ez',-16],
+    [vec(0,-1,0),'ey',-16],[vec(0,1,0),'ey',.02]
+  ]
+  function wall(p,n,extent,plane) {
+    const dist = plane-dot(n,p)
+    let depth = dist+p[extent], shape = p
+    if (p.handle) {
+      let extra = dist-dot(n,p.handle.offset)+p.handle[extent]
+      if (extra > depth+.00001) {
+        depth = extra
+        shape = p.handle
+      }
     }
+    if (depth <= 0) return
+    addTo(p,n,depth)
+    const r = support(shape,times(n,-1))
+    if (shape !== p) addTo(r,shape.offset,1)
+    contact(p,null,r,null,n)
+    if (n.y > 0) p.grounded = true
+  }
+
+  function confine(p) {
+    for (let side of walls) wall(p,side[0],side[1],side[2])
+  }
+
+  function actorTouchesProps(s) {
+    for (let p of s.props) {
+      if (p === s.pen) continue
+      let handle = p.handle ? handleAt(p) : null
+      for (let bone of s.bones) {
+        if (intersectsBox(p,bone) || (handle && intersectsBox(handle,bone))) return true
+      }
+    }
+    return false
   }
 
   function moveProps(s,dt) {
-    if (s.drag && (!Client.isWindowActive() || GLFW.glfwGetMouseButton(Client.getWindow().getWindow(),0) === 0)) drop(s)
-    const d = s.drag
+    const d = s.drag, book = s.album
+    if (book.ey !== book.ry) {
+      book.ey = book.ry
+      book.obb.getDimensions()['set(double,double,double)'](2*book.rx,2*book.ry,2*book.rz)
+      s.quiet = 0
+    }
+    if (!d && s.quiet >= 30) {
+      if (!actorTouchesProps(s)) return
+      s.quiet = 0
+    }
     if (d) {
       let ray = pointer(s,d.x,d.y)
-      let depth = (d.z-d.dz-s.eye.z)/ray.z
-      d.tx = s.eye.x+depth*ray.x+d.dx
-      d.ty = s.eye.y+depth*ray.y+d.dy
+      d.target = times(ray,(d.z-s.eye.z)/ray.z)
+      addTo(d.target,s.eye,1)
+      d.target.x = clamp(d.target.x,-14,14)
+      d.target.y = clamp(d.target.y+.38,.02,16)
     }
-    // 短步长和速度上限防止快速拖动穿过薄书页。窗口失焦后不补算长时间的积压。
     const h = 1/120
     s.carry += Math.min(.075,dt)
     const count = s.props.length-(d && d.p === s.pen ? 0 : 1)
     while (s.carry >= h) {
       s.carry -= h
+      let quiet = !d
       for (let i = 0; i < count; i++) {
         let p = s.props[i]
-        if (d && d.p === p) {
-          p.vx = clamp(.52*p.vx+7*(d.tx-p.x),-42,42)
-          p.vy = clamp(.52*p.vy+7*(d.ty+.35-p.y),-42,42)
-          p.vz = clamp(.52*p.vz+7*(d.z-p.z),-24,24)
-        } else {
-          p.vy = Math.max(-42,p.vy-64*h)
-          let friction = p.y <= p.ry+.025 ? .91 : .994
-          p.vx *= friction
-          p.vz *= friction
-        }
-        p.x += h*p.vx
-        p.y += h*p.vy
-        p.z += h*p.vz
+        p.grounded = false
+        p.onActor = false
+        p.v.y -= 64*h
+        if (d && p === d.p) pull(d,h)
+        limit(p.v,42)
+        limit(p.w,11)
+        addTo(p,p.v,h)
+        p.rot['integrate(double,double,double,double)'](h,p.w.x,p.w.y,p.w.z).normalize()
+        updateAxes(p)
       }
-      for (let pass = 0; pass < 3; pass++) {
+      for (let pass = 0; pass < 2; pass++) {
         for (let i = 0; i < count; i++) {
           let p = s.props[i]
           for (let j = i+1; j < count; j++) collide(p,s.props[j])
-          collide(p,s.album)
-          bounds(p,'x',-14+p.rx,14-p.rx)
-          bounds(p,'y',p.ry+.02,16-p.ry)
-          bounds(p,'z',3+p.rz,16-p.rz)
+          for (let bone of s.bones) {
+            // 笔一开始嵌在握笔手中。首次离手后，再碰这只手也会被挡住。
+            if (d && p === s.pen && bone === d.grip) {
+              if (intersectsBox(p,bone)) continue
+              d.grip = null
+            }
+            collide(p,bone)
+          }
+          collide(p,book)
+          confine(p)
         }
       }
+      for (let i = 0; i < count; i++) {
+        let p = s.props[i]
+        let grounded = p.grounded
+        p.v = times(p.v,grounded ? .96 : .996)
+        p.w = times(p.w,grounded ? .93 : d && d.p === p ? .98 : .994)
+        if (p.onActor || dot(p.v,p.v) > .012 || dot(p.w,p.w) > .0025) quiet = false
+      }
+      s.quiet = quiet ? s.quiet+1 : 0
     }
   }
 
@@ -312,23 +546,33 @@
     bind(1,true)
     const photos = letstogetherAlbum.photos()
     const tight = 1-ease(Client.getWindow().getGuiScaledWidth(),350,450)
-    const cup = prop(9.45-.64*tight,11.2-4.15*tight,2.05,2,2.05,2.32+.82*tight,16)
+    const scratch = new SableScratch()
+    // Handcrafted single 杯身绕 Y 转 22.5°，把手位于杯身局部 -X 一侧。
+    const cup = prop(scratch,9.75,11.2-4.15*tight,1.5,2,1.5,2.32+.82*tight+Math.PI/8,16,.64)
     cup.block = state('handcrafted:blue_cup')
-    const jar = prop(-11.25,6.55,1.8,2.16,1.8,-.18,7.68)
+    cup.handle = {center:vec(-2.5,.5,0),rx:1,ry:1.5,rz:.14,
+      position:new Vec3d(),tmp:new Vec3d(),obb:new SableOBB(scratch)}
+    cup.handle.obb.setDimensions(new Vec3d(2,3,.28))
+    updateAxes(cup)
+    // 留出收笔和翻页时右袖扫过的空间，避免无人操作时把摆件推走。
+    const jar = prop(scratch,-11.72,5.48,1.54,1.98,1.54,-.15,7.04,1.15)
     jar.block = state('handcrafted:berry_jam_jar')
-    const camera = prop(-8.1,11.65,2.24,1.68,2.92,2.78,8.96)
+    const camera = prop(scratch,-10.9,10.68,1.68,1.68,2.8,2.97,8.96,1.65)
     camera.item = Item.of('exposure:camera')
-    const quill = prop(0,10,1.14,3,.92,0,6.55)
+    const quill = prop(scratch,0,10,3.82,1.02,.24,0,6.55,.09)
     quill.inverse = new Matrix()
     quill.item = Item.of('quark:pathfinders_quill')
-    const album = prop(spineX,photos.length ? 12.25 : 10.6,5.68,.91,3.92,0,0)
-    album.weight = 0
+    const album = prop(scratch,spineX,photos.length ? 12.25 : 10.6,5.68,.91,3.92,0,0,0)
+    // 书上方保留写字和翻页所需空间。边缘略内缩，避免贴住封面外侧就暂停。
+    const pageSpace = {x:spineX,y:3.5,z:album.z,ex:album.rx-.03,ey:3.5,ez:album.rz-.03,
+      position:new Vec3d(),obb:new SableOBB(scratch)}
+    pageSpace.obb.setDimensions(new Vec3d(2*pageSpace.ex,7,2*pageSpace.ez))
     return {
       target: target, start: Date.now(), skin: Client.getSkinManager().lookupInsecure(Client.getGameProfile()),
       photos: photos, spreads: [null, null], current: 0, turnAt: turnStart,
-      props: [cup, jar, camera, quill], pen: quill, album: album, inverse: new Matrix(),
-      last: 0, time: 0, attention: 0, lookX: 0, lookY: .35, carry: 0, drag: null, returning: null,
-      reader: companion(),
+      props: [cup, jar, camera, quill], pen: quill, album: album, pageSpace: pageSpace, inverse: new Matrix(),
+      last: 0, time: 0, attention: 0, lookX: 0, lookY: .35, carry: 0, quiet: 30, drag: null, returning: null,
+      reader: companion(), scratch: scratch, bones: [],
       desk: state('handcrafted:spruce_desk'), chair: state('handcrafted:spruce_chair'),
       window: state('create:spruce_window'),
       wall: state('quark:vertical_dark_oak_planks'), book: Book.bake()
@@ -384,7 +628,7 @@
     return x*x*(3-2*x)
   }
 
-  // 坐稳，左手压纸，右手连写、顿笔。第二行末抬眼，等同伴回应，再看回落笔点。
+  // 坐稳，左手压纸，右手连写、顿笔。第二行末悬笔片刻，视线留在纸上。
   // 横向进度、纸面纵向偏移、离纸高度。每小组笔画各有起收，末尾重复端点使速度归零。
   const strokes = [
     [[0,0,0],[.10,.15,0],[.05,-.21,0],[.27,-.04,0],[.38,.19,.02],
@@ -466,18 +710,56 @@
     if (!actor.player || slim !== actor.slim) {
       actor.slim = slim
       actor.player = new PlayerModel(Client.getEntityModels().bakeLayer(slim ? Layers.PLAYER_SLIM : Layers.PLAYER),slim)
+      actor.parts = {}
     }
     return actor.player
   }
 
+  // 与 PlayerModel 的局部像素坐标一致，包含帽子、外套和袖子的外层厚度。
+  // 只为实际绘制的身体部位建盒，inv=0，永不向人物写入碰撞冲量或位移。
+  function bodyBox(scratch,name,slim) {
+    const obb = new SableOBB(scratch)
+    const b = {bone:true,inv:0,obb:obb,position:obb.getPosition(),rot:obb.getOrientation(),
+      tmp:new Vec3d(),center:vec(0,6,0),rx:2.25,ry:6.25,rz:2.25}
+    if (name === 'head') {
+      b.center.y = -4
+      b.rx = b.ry = b.rz = 4.5
+    } else if (name === 'body') {
+      b.rx = 4.25
+    } else if (name === 'leftArm' || name === 'rightArm') {
+      b.center = vec((name === 'leftArm' ? 1 : -1)*(slim ? .5 : 1),4,0)
+      b.rx = slim ? 1.75 : 2.25
+    }
+    obb.setDimensions(new Vec3d(2*b.rx,2*b.ry,2*b.rz))
+    return b
+  }
+
+  function poseBody(s,actor,name,x,y,z,q,dt) {
+    let b = actor.parts[name]
+    if (!b) {
+      b = bodyBox(s.scratch,name,actor.slim)
+      actor.parts[name] = b
+    } else {
+      b.previous = {x:b.x,y:b.y,z:b.z,i:b.i,j:b.j,k:b.k}
+    }
+    b.rate = dt > 0 ? 1/dt : 0
+    b.rot['set(org.joml.Quaternionfc)'](q).normalize()
+    updateAxes(b)
+    const offset = worldVector(b,b.center)
+    b.x = x+offset.x
+    b.y = y+offset.y
+    b.z = z+offset.z
+    s.bones.push(b)
+  }
+
   // Walk in once, then follow the pen. Rotate the torso about the hips so
   // the shoulders reach the desk before the head settles over the page.
-  function readBook(reader, part, t, aspect, travel, gaze) {
+  function readBook(reader, part, t, aspect, travel) {
     const m = reader.player
     const approach = ease(t, 2.72, 5.08)
     const bend = ease(t, 4.06, 6.13)
     const watch = ease(t, 3.48, 5.57)
-    // 按行进距离切换支撑脚。进桌边前收短最后一步，撑住手以后只转头回应。
+    // 按行进距离切换支撑脚。到桌边前收短最后一步，撑住手以后只转头看物件。
     const pace = ease(approach,0,.16)*(1-ease(approach,.69,1))
     const stride = pace*Math.sin(approach*Math.PI*4)
     const settle = ease(t,4.75,5.16)*(1-ease(t,5.16,5.73))
@@ -493,14 +775,20 @@
     const z = hipZ+12*dz*Math.sin(lean)
     // Keep the legs under the hips as the shoulders lean over the desk.
     const step = .21*stride+.08*bend
-    part(m.rightLeg,m.rightPants,hipX-2*dz,hipY,hipZ+2*dx,
+    part(reader,'rightLeg',m.rightPants,hipX-2*dz,hipY,hipZ+2*dx,
       new Quat().rotationY(yaw).rotateX(-step))
-    part(m.leftLeg,m.leftPants,hipX+2*dz,hipY,hipZ-2*dx,
+    part(reader,'leftLeg',m.leftPants,hipX+2*dz,hipY,hipZ-2*dx,
       new Quat().rotationY(yaw).rotateX(step))
-    part(m.body,m.jacket,x,y,z,new Quat().rotationY(yaw).rotateX(lean))
-    part(m.head,m.hat,x,y,z,new Quat().rotationY(1.2-.49*watch-.076*(travel-.5)*watch+.54*gaze*bend)
-      .rotateX(.14+.38*watch-.51*gaze*bend)
-      .rotateZ(-.105*watch+.082*gaze))
+    part(reader,'body',m.jacket,x,y,z,new Quat().rotationY(yaw).rotateX(lean))
+    // 同伴站在书桌侧面，从自己的眼位瞄准物件，进场和俯身时也跟随位置变化。
+    const gaze = ease(reader.attention,0,1)
+    const toX = reader.look.x-x, toZ = reader.look.z-z
+    const targetYaw = clamp(Math.atan2(toX,toZ),yaw-1.2,yaw+1.2)
+    const targetPitch = clamp(Math.atan2(y+3.5-reader.look.y,Math.sqrt(toX*toX+toZ*toZ)),-.62,.93)
+    const pageYaw = 1.2-.49*watch-.076*(travel-.5)*watch
+    part(reader,'head',m.hat,x,y,z,new Quat().rotationY(mix(pageYaw,targetYaw,gaze))
+      .rotateX(mix(.14+.38*watch,targetPitch,gaze))
+      .rotateZ(mix(-.105*watch,-.035,gaze)))
 
     const armY = y-2*Math.cos(lean)
     const armX = x-2*dx*Math.sin(lean)
@@ -510,13 +798,13 @@
     // Clear the back edge first, then settle the sleeve onto the desktop.
     const plant = ease(t,3.45,4.65)
     const clearance = .24*plant*(1-ease(t,4.78,5.97))
-    part(m.rightArm,m.rightSleeve,armX-5*dz,armY,armZ+5*dx,
+    part(reader,'rightArm',m.rightSleeve,armX-5*dz,armY,armZ+5*dx,
       new Quat().rotationY(yaw-.49*ease(t,3.85,4.86)).rotateX(-support*plant-clearance+.23*stride*(1-plant)))
-    part(m.leftArm,m.leftSleeve,armX+5*dz,armY,armZ-5*dx,
+    part(reader,'leftArm',m.leftSleeve,armX+5*dz,armY,armZ-5*dx,
       new Quat().rotationY(yaw).rotateX(.18*bend-.21*stride))
   }
 
-  function draw(s, buffers, now) {
+  function draw(s, buffers, now, dt) {
     const t = s.time
     const pose = new PoseStack()
     function at(x,y,z) { pose['translate(float,float,float)'](x,y,z) }
@@ -535,20 +823,6 @@
     // Coordinates use one player texel per unit. The desk surface is Y=0.
     for (let x = -32; x <= 32; x += 16) block(s.desk,x,-16,10.8,0)
     block(s.chair,0,-15.8,0,Math.PI)
-    for (let p of s.props) {
-      if (p === s.pen) continue
-      if (p.block) block(p.block,p.x,p.y-p.ry,p.z,p.yaw,p.size)
-      else {
-        // Exposure 的相机模型底面在模型坐标 y=0，镜头朝 -Z。
-        pose.pushPose()
-        at(p.x,p.y-p.ry+p.size/2,p.z)
-        turn(new Quat().rotationY(p.yaw))
-        at(0,0,p.size/16)
-        scale(p.size)
-        Client.getItemRenderer().renderStatic(p.item,Display.NONE,light,overlay,pose,buffers,null,0)
-        pose.popPose()
-      }
-    }
     const wide = s.target.width/s.target.height > 1.95
     const windowLeft = wide ? -3 : -1
     for (let i = windowLeft-2; i <= (wide ? 6 : 4); i++) {
@@ -635,10 +909,13 @@
     }
 
     let v
-    function part(base, outer, x,y,z, q) {
+    s.bones.length = 0
+    function part(actor,name,outer,x,y,z,q) {
+      const base = actor.player[name]
       pose.pushPose()
       at(x,y,z)
       turn(q.rotateX(Math.PI))
+      poseBody(s,actor,name,x,y,z,q,dt)
       scale(16)
       base.setPos(0,0,0)
       outer.setPos(0,0,0)
@@ -664,21 +941,16 @@
     const focus = ease(turnTime,-turnLead,-.51)*(1-release)
     const watchPage = ease(turnTime,-.09,turnDuration-.15)
     const wait = ease(s.attention,0,1)*(1-focus)
-    // 同伴晚半拍回应，执笔者先低头找回落笔点。独处时只短暂望向窗边。
-    const glance = ease(sec,8.36,8.96)*(1-ease(sec,9.48,10.14))
-    const answer = ease(sec,8.73,9.22)*(1-ease(sec,9.81,10.44))
-    const glanceBody = ease(sec,8.55,9.10)*(1-ease(sec,9.61,10.28))
     const review = ease(sec,14.53,15.19)*(1-ease(sec,16.46,17.64))*(1-focus)
-    const glanceSize = s.reader ? 1 : .56
     if (s.reader && now >= 2.72) {
       try {
         let other = s.reader.info.getSkin()
         playerModel(s.reader,other)
         v = buffers.getBuffer(RenderType.entityCutoutNoCull(other.texture()))
-        readBook(s.reader,part,now,s.target.width/s.target.height,
-          mix(readLine(sec-.21),1-flip,focus),answer*(1-wait))
+        readBook(s.reader,part,now,s.target.width/s.target.height,mix(readLine(sec-.21),1-flip,focus))
       } catch (error) {
         console.warn('Sunset desk reader: ' + error)
+        s.bones.length = 0
         s.reader = null
       }
     }
@@ -688,18 +960,17 @@
     v = buffers.getBuffer(RenderType.entityCutoutNoCull(skin.texture()))
     // 写字和换行时肩线、躯干深度、前倾角固定。只有够对页时才探身。
     const lean = .21+.115*sweep
-    const twist = .245-.14*glanceBody*glanceSize-.74*sweep
+    const twist = .245-.74*sweep
     const bodyX = -1.18*sweep
     const y = 8.28+.16*turning
     const z = 1.18+1.32*sweep
-    part(m.body,m.jacket,bodyX,y,z,new Quat().rotationY(twist).rotateX(lean))
+    part(s,'body',m.jacket,bodyX,y,z,new Quat().rotationY(twist).rotateX(lean))
     const reading = readLine(sec+.135)
-    const headYaw = mix(-.012-.143*reading,.51*watchPage-.31,focus)
-      -1.06*glanceSize*glance+.14*review
+    const headYaw = mix(-.012-.143*reading,.51*watchPage-.31,focus)+.14*review
     const headPitch = .375+.048*(ease(sec,4,4.65)+ease(sec,9.8,10.44)-2*ease(sec,17.62,18.49))
-      -.44*glance*glanceSize-.12*review-.20*focus*Math.sin(Math.PI*watchPage)
-    const headRoll = .062-.034*reading-.134*glance+.038*review-.069*sweep
-    part(m.head,m.hat,bodyX,y,z,new Quat().rotationY(mix(headYaw,s.lookX,wait))
+      -.12*review-.20*focus*Math.sin(Math.PI*watchPage)
+    const headRoll = .062-.034*reading+.038*review-.069*sweep
+    part(s,'head',m.hat,bodyX,y,z,new Quat().rotationY(mix(headYaw,s.lookX,wait))
       .rotateX(mix(headPitch,s.lookY,wait)).rotateZ(mix(headRoll,-.08,wait)))
 
     // Solve the lower outside corner against the open pages. No shoulder bob at contact.
@@ -714,7 +985,7 @@
     const offset = 5*Math.sin(twist)
     const leftY = shoulder-.22
     const leftX = armX+shoulderX
-    const restYaw = -.186-.024*glanceBody
+    const restYaw = -.186
     const restPitch = down(leftY,1.53+3.4*wait)
     let leftYaw = restYaw, leftPitch = restPitch
     if (turning > 0) {
@@ -729,7 +1000,7 @@
       leftYaw += (aim-restYaw)*turning
       leftPitch += (pitch-restPitch)*turning + .24*Math.sin(Math.PI*reachPage) + .085*Math.sin(Math.PI*release)
     }
-    part(m.leftArm,m.leftSleeve,leftX,leftY,armZ-offset,
+    part(s,'leftArm',m.leftSleeve,leftX,leftY,armZ-offset,
       new Quat().rotationY(leftYaw).rotateX(-leftPitch))
 
     // 先在纸面上定笔尖，再反推持笔方向。Quark 羽毛笔尖位于模型中心左七、下六像素。
@@ -753,7 +1024,28 @@
     const yaw = mix(aimYaw,-.17*pullBack-.235*clearPage-.025*wait,away)
     const angle = down(rightY,mix(tipY+.48,3.96+1.12*clearPage+1.43*wait,away))
     const writing = new Quat().rotationY(yaw).rotateX(-angle)
-    part(m.rightArm,m.rightSleeve,rightX,rightY,rightZ,new Quat()['set(org.joml.Quaternionfc)'](writing))
+    part(s,'rightArm',m.rightSleeve,rightX,rightY,rightZ,new Quat()['set(org.joml.Quaternionfc)'](writing))
+
+    // 收齐本帧两人的姿势后再解算物件，同一帧绘制碰撞后的结果。
+    moveProps(s,dt)
+    for (let p of s.props) {
+      if (p === s.pen) continue
+      pose.pushPose()
+      at(p.x,p.y,p.z)
+      turn(new Quat()['set(org.joml.Quaterniondc)'](p.rot))
+      if (p.handle) {
+        turn(new Quat().rotationY(-Math.PI/8))
+        at(-.1353,0,.32664)
+      }
+      if (p.block) block(p.block,0,-p.ry,0,0,p.size)
+      else {
+        // Exposure 的相机模型底面在模型坐标 y=0，镜头朝 -Z。
+        at(0,p.size/2-p.ry,p.size/16)
+        scale(p.size)
+        Client.getItemRenderer().renderStatic(p.item,Display.NONE,light,overlay,pose,buffers,null,0)
+      }
+      pose.popPose()
+    }
 
     // 用字组的平均位置算笔杆俯仰，细小笔画不会把整支羽毛笔来回甩动。
     const guideX = spineX-.94-3.12*script.guide-rightX
@@ -767,17 +1059,22 @@
       pen.x = mix(tipX-nibSide*cosYaw+forward*sinYaw,rightX-.28*cosYaw+palm*sinYaw,away)
       pen.y = mix(tipY+nibDrop*Math.cos(rake),rightY-(reach+.24)*Math.cos(angle)+.79,away)
       pen.z = mix(tipZ+nibSide*sinYaw+forward*cosYaw,rightZ+.28*sinYaw+palm*cosYaw,away)
+      // 笔杆沿贴图对角线。刚体局部 X 轴顺着笔杆，归还时沿短弧转回握笔姿势。
+      let held = new Quat().rotationY(yaw).rotateX(rake).rotateZ(tilt+Math.PI/4)
       if (s.returning) {
         let f = ease(now-s.returning.start,0,.46)
+        held['slerp(org.joml.Quaternionfc,float)'](s.returning.rot,1-f)
         pen.x = s.returning.x+(pen.x-s.returning.x)*f
         pen.y = s.returning.y+(pen.y-s.returning.y)*f+1.1*Math.sin(Math.PI*f)
         pen.z = s.returning.z+(pen.z-s.returning.z)*f
         if (f >= 1) s.returning = null
       }
+      pen.rot['set(org.joml.Quaternionfc)'](held)
+      updateAxes(pen)
     }
     pose.pushPose()
     at(pen.x,pen.y,pen.z)
-    turn(new Quat().rotationY(yaw).rotateX(rake).rotateZ(tilt))
+    turn(new Quat()['set(org.joml.Quaterniondc)'](pen.rot).rotateZ(-Math.PI/4))
     scale(pen.size)
     pose.last().pose()['invert(org.joml.Matrix4f)'](pen.inverse)
     Client.getItemRenderer().renderStatic(pen.item,Display.NONE,light,overlay,pose,buffers,null,0)
@@ -788,12 +1085,17 @@
   function advance(s,now) {
     const dt = clamp(now-s.last,0,.12)
     s.last = now
-    moveProps(s,dt)
+    if (s.drag && (!Client.isWindowActive() || GLFW.glfwGetMouseButton(Client.getWindow().getWindow(),0) === 0)) drop(s)
+    // 只追踪鼠标实际拿起的物件。松开后同伴回看书页，即使物件还压在纸上。
+    if (s.reader) {
+      let reader = s.reader
+      if (s.drag) addTo(reader.look,minus(s.drag.p,reader.look),1-Math.exp(-9*dt))
+      reader.attention = clamp(reader.attention+dt*(s.drag ? 2.25 : -1.9),0,1)
+    }
     let target = s.drag ? s.drag.p : s.returning ? s.pen : null
     if (!target) {
       for (let p of s.props) {
-        if (p !== s.pen && Math.abs(p.x-spineX) < p.rx+s.album.rx-.02 &&
-            Math.abs(p.z-s.album.z) < p.rz+s.album.rz-.02 && p.y-p.ry < 7) {
+        if (p !== s.pen && (intersectsBox(p,s.pageSpace) || (p.handle && intersectsBox(handleAt(p),s.pageSpace)))) {
           target = p
           break
         }
@@ -807,6 +1109,7 @@
     s.attention = clamp(s.attention+dt*(target ? 2.6 : -1.8),0,1)
     const inTurn = s.photos.length > 6 && s.time >= s.turnAt-turnLead
     s.time += dt*(inTurn ? 1 : 1-ease(s.attention,0,.83))
+    return dt
   }
 
   function paint(s, graphics) {
@@ -839,13 +1142,13 @@
       s.eye = {x:-15,y:18,z:42}
       view['lookAt(float,float,float,float,float,float,float,float,float)'](s.eye.x,s.eye.y,s.eye.z,0,6.05,2,0,1,0)
       view['invert(org.joml.Matrix4f)'](s.inverse)
-      advance(s,t)
+      const dt = advance(s,t)
       RenderSystem.applyModelViewMatrix()
       RenderSystem.setProjectionMatrix(projection,Sorting.DISTANCE_TO_ORIGIN)
       Lighting.setupLevel()
       RenderSystem.enableDepthTest()
       const buffers = graphics.bufferSource()
-      draw(s,buffers,t)
+      draw(s,buffers,t,dt)
       buffers.endBatch()
     } finally {
       main.bindWrite(true)
